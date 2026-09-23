@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: a4d2b7e6880a4ef7bd56c121238969fe
+timeCreated: 1701894885
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Scripts/PlayerMovement/Actions/JumpingState.cs
+  uploadId: 997018

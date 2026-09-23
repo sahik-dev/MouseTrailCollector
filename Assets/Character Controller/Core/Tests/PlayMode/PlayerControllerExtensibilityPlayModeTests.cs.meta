@@ -1,0 +1,18 @@
+﻿fileFormatVersion: 2
+guid: bc48394a7dd54e9d9a80d1288d251e3e
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Tests/PlayMode/PlayerControllerExtensibilityPlayModeTests.cs
+  uploadId: 997018

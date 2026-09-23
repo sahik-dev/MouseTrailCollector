@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: c6fb3056f51a6274a8c5bc1bf4b8c250
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Editor/InputHandlerEditor.cs
+  uploadId: 997018

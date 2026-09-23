@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 5c55be0f6d6c78f4caf6056f027413c3
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/README.md
+  uploadId: 997018

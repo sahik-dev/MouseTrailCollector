@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d271237c24e011a44a21d0f912d36c2b
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Materials/GridOrange_01_Mat.mat
+  uploadId: 997018

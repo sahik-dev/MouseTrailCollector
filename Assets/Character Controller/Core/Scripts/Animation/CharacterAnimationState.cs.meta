@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 30e61f43d67947beb1e1d757f9e9ad19
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Scripts/Animation/CharacterAnimationState.cs
+  uploadId: 997018

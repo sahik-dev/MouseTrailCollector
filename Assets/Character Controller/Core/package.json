@@ -1,0 +1,22 @@
+{
+    "name": "com.the-coder-guy.character-controller",
+    "version": "1.0.1",
+    "displayName": "Character Controller - Core",
+    "description": "Source-available character motor foundation with responsive movement, stance handling, input buffering, moving platforms, animation hooks, validation tooling, and sample scenes.",
+    "unity": "6000.0",
+    "unityRelease": "0f1",
+    "dependencies": {
+        "com.unity.inputsystem": "1.7.0",
+        "com.unity.ugui": "2.0.0"
+    },
+    "keywords": [
+        "character controller",
+        "third person",
+        "locomotion",
+        "movement"
+    ],
+    "author": {
+        "name": "The Coder Guy"
+    },
+    "hideInEditor": false
+}

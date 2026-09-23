@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: b2b232ab95ec511469c5fa46cba36b6b
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Scripts/PlayerMovement/Skills/DoubleJumpModule.cs
+  uploadId: 997018

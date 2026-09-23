@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 0a01ac3d63e1c814695b6ae5d9680448
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Scripts/Camera/CameraFollow.cs
+  uploadId: 997018

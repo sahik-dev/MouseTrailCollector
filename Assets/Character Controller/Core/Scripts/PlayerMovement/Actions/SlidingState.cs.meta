@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 7c99189efcc74ea793859c4773dd8d3d
+timeCreated: 1702940353
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Scripts/PlayerMovement/Actions/SlidingState.cs
+  uploadId: 997018

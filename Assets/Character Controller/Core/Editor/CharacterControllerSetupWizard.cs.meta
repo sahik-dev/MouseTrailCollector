@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 0a19fa3bd51d41a3a8246d0c0df24f19
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Editor/CharacterControllerSetupWizard.cs
+  uploadId: 997018

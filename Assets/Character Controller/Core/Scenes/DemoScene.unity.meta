@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: d1e8bf5cc01b2e941a4a33e4b7b92ab1
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Scenes/DemoScene.unity
+  uploadId: 997018

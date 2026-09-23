@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6f5dbdbb9e844948b4a51538e11f142, type: 3}
+  m_Name: TacticalFPSMotorSettings
+  m_EditorClassIdentifier: 
+  runSpeed: 5.2
+  sprintSpeed: 8
+  walkSpeed: 2.2
+  crouchSpeed: 2.4
+  proneSpeed: 1.2
+  groundAcceleration: 42
+  groundDeceleration: 48
+  airAcceleration: 11
+  airDeceleration: 1.5
+  jumpingForce: 8
+  canMoveWhileJumping: 1
+  coyoteTime: 0.15
+  jumpBufferTime: 0.12
+  parkourBufferTime: 0.12
+  gravityScale: 1.25
+  maxFallSpeed: 32
+  crouchCapsuleHeight: 1.15
+  proneCapsuleHeight: 0.55
+  stanceTransitionSpeed: 14
+  slideDuration: 0.72
+  slideStartSpeed: 9
+  slideEndSpeed: 2.6
+  slideSteeringStrength: 0.35
+  slideCooldownDuration: 0.45
+  minimumSlideInputSpeed: 5.5
+  maxSlopeAngle: 45
+  maxStairsAngle: 60
+  groundProbeRadiusScale: 0.95
+  groundSnapDistance: 0.18
+  groundStickForce: 24
+  stepHeight: 0.35
+  stepCheckDistance: 0.2
+  stepProbeRadiusScale: 0.85
+  ceilingCheckDistance: 0.05
+  uphillSlopeSpeedMultiplier: 0.9
+  downhillSlopeSpeedMultiplier: 1.05
+  slideForce: 15
+  slopeAlignment: 5
+  alignToSlopeNormal: 0
+  externalForceDrag: 5
+  variableJumpHeight: 0
+  jumpCutMultiplier: 1
+  fallGravityMultiplier: 1.35
+  jumpGraceDuration: 0.08
+  maxSlopeSlideSpeed: 9
+  ceilingProbeRadiusScale: 0.95
+  stanceClearanceRadiusScale: 0.95
+  useSupplementaryGroundRays: 1
+  supplementaryRaySpread: 0.3
+  groundProbeLiftOffset: 0.05
+  groundProbeEpsilon: 0.05
+  airborneLaunchVelocityThreshold: 0.1
+  fallDetectionVelocityThreshold: 0.05

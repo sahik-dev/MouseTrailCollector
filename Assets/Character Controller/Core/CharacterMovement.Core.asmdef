@@ -1,0 +1,22 @@
+{
+    "name": "CharacterMovement.Core",
+    "rootNamespace": "CharacterMovement",
+    "references": [
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.textmeshpro",
+            "expression": "[3.0.6,)",
+            "define": "CC_TMP_AVAILABLE"
+        }
+    ],
+    "noEngineReferences": false
+}

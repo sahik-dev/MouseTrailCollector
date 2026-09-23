@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: c93a8738026148d7bdc9e6e5f0c7473b
+timeCreated: 1781733150
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Scripts/Utility/SceneReferenceResolver.cs
+  uploadId: 997018

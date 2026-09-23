@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 921c30e93a0a4b6785e4036ce27d9b1b
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Scripts/PlayerMovement/PlayerController.Camera.cs
+  uploadId: 997018

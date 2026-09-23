@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: bfc6516b5bd5c3547bb15ad34d8e83a2
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/prefabs/Player.prefab
+  uploadId: 997018

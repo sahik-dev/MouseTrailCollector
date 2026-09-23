@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 0ad4caec643af244bb61c15ec2c8616e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Materials/GreyBlue_Mat.mat
+  uploadId: 997018

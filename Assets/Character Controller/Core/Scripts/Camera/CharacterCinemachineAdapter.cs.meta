@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 172c34e7d0ec406fa55c4acd42efde70
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Scripts/Camera/CharacterCinemachineAdapter.cs
+  uploadId: 997018

@@ -1,0 +1,19 @@
+{
+    "name": "CharacterMovement.Core.Editor",
+    "rootNamespace": "CharacterMovement.Editor",
+    "references": [
+        "CharacterMovement.Core",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

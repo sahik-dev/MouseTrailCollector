@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: a04008c3dfb248c6ae1f4bac939b75c0
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Tests/PlayMode/CharacterMovement.Core.PlayModeTests.asmdef
+  uploadId: 997018

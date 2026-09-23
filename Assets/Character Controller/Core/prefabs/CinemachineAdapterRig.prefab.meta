@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 9595df3237074919a0c3d286826f93cc
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/prefabs/CinemachineAdapterRig.prefab
+  uploadId: 997018

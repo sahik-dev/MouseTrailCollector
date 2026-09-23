@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b1d93cadb86c4b8d9f7d859175d96781
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Data/TacticalFPSMotorSettings.asset
+  uploadId: 997018

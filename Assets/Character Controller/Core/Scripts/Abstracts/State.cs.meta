@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 37357d512a844e1b9b0b8d2db672aad0
+timeCreated: 1701807122
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Scripts/Abstracts/State.cs
+  uploadId: 997018

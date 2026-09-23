@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 01d87ccbcd0c19044aca32dae061699b
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Materials/GridBlue_01_Mat.mat
+  uploadId: 997018

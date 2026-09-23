@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 89bb7cdb87daffb439577e85d5b0c3f8
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/CharacterMovement.Core.asmdef
+  uploadId: 997018

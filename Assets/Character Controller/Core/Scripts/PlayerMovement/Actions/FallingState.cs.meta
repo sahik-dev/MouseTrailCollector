@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: 28d356d32ce54e1aa9c731f333f826b7
+timeCreated: 1701969322
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Scripts/PlayerMovement/Actions/FallingState.cs
+  uploadId: 997018

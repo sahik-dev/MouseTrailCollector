@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: 861825f6c8194d6587f63e5401792c49
+timeCreated: 1701895502
+AssetOrigin:
+  serializedVersion: 1
+  productId: 367142
+  packageName: "MotionCore \u2013 Physics Character Controller"
+  packageVersion: 1.2
+  assetPath: Assets/Character Controller/Core/Scripts/PlayerMovement/Actions/DashingState.cs
+  uploadId: 997018
