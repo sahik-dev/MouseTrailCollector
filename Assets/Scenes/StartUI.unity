@@ -4883,10 +4883,10 @@ MonoBehaviour:
   m_FillRect: {fileID: 635868496}
   m_HandleRect: {fileID: 671122484}
   m_Direction: 0
-  m_MinValue: 0.1
-  m_MaxValue: 10
+  m_MinValue: 70
+  m_MaxValue: 110
   m_WholeNumbers: 0
-  m_Value: 1
+  m_Value: 90
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -5820,6 +5820,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Polling
   pollingDisplay: {fileID: 1859848480}
+  updateInterval: 0.5
 --- !u!114 &577747346
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5833,6 +5834,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Movement
   movementVectorText: {fileID: 983575575}
+  updateInterval: 0.5
 --- !u!114 &577747347
 MonoBehaviour:
   m_ObjectHideFlags: 0
