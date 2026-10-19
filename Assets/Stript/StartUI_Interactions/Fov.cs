@@ -18,7 +18,6 @@ public class Fov : MonoBehaviour
     {
         if (targetSlider != null)
         {
-            // 與 Apex 相同的範圍
             targetSlider.minValue = 70f;
             targetSlider.maxValue = 110f;
             targetSlider.wholeNumbers = true;

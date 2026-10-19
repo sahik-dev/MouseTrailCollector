@@ -8,7 +8,12 @@ public class Movement : MonoBehaviour
     [Tooltip("Text (TMP)")]
     public TextMeshProUGUI movementVectorText;
     private Vector2 smoothedDelta = Vector2.zero;
-    private const float alpha = 0.1f; // 數值越大 越貼最新數值
+    private const float alpha = 0.1f;
+
+    [Header("顯示")]
+    [Tooltip("文字更新間隔 (秒)，計算仍然每幀進行")]
+    public float updateInterval = 0.5f;
+    private float displayTimer = 0f;
 
     void Update()
     {
@@ -29,6 +34,10 @@ public class Movement : MonoBehaviour
         {
             smoothedDelta = Vector2.zero;
         }
+
+        displayTimer += Time.unscaledDeltaTime;
+        if (displayTimer < updateInterval) return;
+        displayTimer = 0f;
 
         if (movementVectorText != null)
         {
