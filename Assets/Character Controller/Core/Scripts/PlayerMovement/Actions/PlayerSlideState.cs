@@ -39,6 +39,16 @@ namespace CharacterMovement
                 return;
             }
 
+            // [Mouse Trail Collector 修改] 滑鏟中可以跳 (類似 Apex 的滑鏟跳)。
+            // 滑鏟時姿勢其實還是「站著」，只是膠囊暫時變矮，所以先把高度恢復再起跳；
+            // JumpingState 會保留目前的水平速度，滑鏟的速度會帶進空中。
+            if (_playerController.HasBufferedJumpIntent && _playerController.CanStartJump())
+            {
+                _playerController.SetTemporaryCapsuleHeight(_playerController.OriginalCapsuleHeight);
+                if (_playerController.TryConsumeBufferedJump())
+                    return;
+            }
+
             _elapsedTime += deltaTime;
             float normalized = Mathf.Clamp01(_elapsedTime / Mathf.Max(0.01f, _playerController.SlideDuration));
             Vector3 inputDirection = _playerController.CalculateMovement();

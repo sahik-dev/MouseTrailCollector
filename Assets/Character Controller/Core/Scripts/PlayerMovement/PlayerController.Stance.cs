@@ -153,6 +153,12 @@ namespace CharacterMovement
             Vector3 center = rootPosition + GetCapsuleCenterForHeight(targetHeight);
             Vector3 top = center + Vector3.up * segment;
             Vector3 bottom = center - Vector3.up * segment;
+
+            // [Mouse Trail Collector 修改] 原本檢查用的膠囊底部剛好貼著地面，角色只要稍微陷進地板
+            // (落地、Ground Stick Force) 就會撞到地板本身，被判定「頭上有東西」而站不起來，卡在蹲姿。
+            // 這裡只是要確認頭頂有沒有空間，所以把底部往上抬一點，不去碰腳下的地板。
+            const float FloorLift = 0.1f;
+            bottom = Vector3.MoveTowards(bottom, top, FloorLift);
             LayerMask mask = GroundLayerMask | StairsLayerMask;
             int hitCount = Physics.OverlapCapsuleNonAlloc(
                 bottom,

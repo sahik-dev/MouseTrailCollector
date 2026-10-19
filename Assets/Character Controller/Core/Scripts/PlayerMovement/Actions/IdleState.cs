@@ -31,14 +31,16 @@ namespace CharacterMovement
                 return;
             }
 
-            if (_playerController.IsGrounded())
-                _playerController.Move(Vector3.zero, deltaTime);
-
+            // [Mouse Trail Collector 修改] 原本先 Move(zero) 再切到 MovingState，
+            // 落地時會在 Idle 停留一個物理步並減速，造成「落地卡一下」。改成有移動輸入就直接切換，不減速。
             if (_playerController.CanMove && _playerController.InputSource.IsMoving && _playerController.IsGrounded())
             {
                 _playerController.SwitchState(new MovingState(_playerController));
                 return;
             }
+
+            if (_playerController.IsGrounded())
+                _playerController.Move(Vector3.zero, deltaTime);
 
             RaycastHit? slopeHit = _playerController.OnSlope();
             if (!slopeHit.HasValue)
