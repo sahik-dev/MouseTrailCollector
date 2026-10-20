@@ -14,21 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: Uzi
   fullAuto: 1
-  damage: 30
+  damage: 32
   pellets: 1
   pelletSpread: 0
   range: 200
-  fireInterval: 0.056
-  magazineSize: 32
-  reloadTime: 1.8
+  fireInterval: 0.0645
+  magazineSize: 27
+  reloadTime: 1.7
+  emptyReloadTime: 2.13
   verticalFirstShots: 10
-  verticalFirst: 0.36
-  verticalAfter: 0.36
+  verticalFirst: 0.3
+  verticalAfter: 0.15
   horizontalStep: 0
   horizontalRightFrom: 12
   horizontalLeftFrom: 32
   horizontalEndAt: 50
-  horizontalRandom: 0.6
+  horizontalRandom: 0.12
   recoverDelay: 0.15
-  recoverSpeed: 20
+  recoverSpeed: 10
   modelKickBack: 0.03

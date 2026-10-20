@@ -19005,9 +19005,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bb23c9e69cc070e4ea823a030bf9ae49, type: 3}
   - {fileID: 21300000, guid: 2de712b4844dd1543aebeef1cd09bea7, type: 3}
   intros:
-  - "\u57FA\u672C\u55AE\u767C\u624B\u69CD\uFF0C\u5C04\u901F\u5FEB\u3002"
-  - "\u5168\u81EA\u52D5\u6B65\u69CD\uFF0C\u5F8C\u5EA7\u529B\u504F\u5C0F\u4F46\u50B7\u5BB3\u7A0D\u4F4E\u3002"
-  - "\u5168\u81EA\u52D5\u885D\u92D2\u69CD\uFF0C\u5F8C\u5EA7\u529B\u504F\u5927\u4F46\u50B7\u5BB3\u7A0D\u9AD8\u3002"
+  - "\u534A\u81EA\u52D5\u624B\u69CD\uFF0C\u63DB\u5F48\u5FEB\u3002"
+  - "\u5168\u81EA\u52D5\u6B65\u69CD\uFF0C\u55AE\u767C\u50B7\u5BB3\u9AD8\u3001\u5C04\u901F\u4E2D\u7B49\uFF0C\u5F8C\u5EA7\u529B\u6703\u5DE6\u53F3\u64FA\u52D5\u3002"
+  - "\u5168\u81EA\u52D5\u885D\u92D2\u69CD\uFF0C\u5C04\u901F\u6975\u5FEB\u3001\u55AE\u767C\u50B7\u5BB3\u4F4E\uFF0C\u5BB9\u6613\u4E0A\u98C4\u3002"
   - "\u534A\u81EA\u52D5\u9730\u5F48\u69CD\uFF0C\u55AE\u767C\u50B7\u5BB3\u9AD8\u3002"
 --- !u!1 &2009562224
 GameObject:
@@ -19266,7 +19266,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1976852692}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.8775345
+  m_Size: 0.8780488
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -19472,7 +19472,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 590569045}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.35543296
+  m_Size: 0.35564125
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:

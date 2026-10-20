@@ -31,8 +31,11 @@ public class WeaponData : ScriptableObject
 
     public int magazineSize = 12;
 
-    [Tooltip("換彈時間 (秒)")]
+    [Tooltip("戰術換彈時間 (秒) : 彈匣裡還有子彈時")]
     public float reloadTime = 1.2f;
+
+    [Tooltip("空彈匣換彈時間 (秒) : 打光才換，通常比較久 (Apex 也是這樣) ; 填 0 = 跟戰術換彈一樣")]
+    public float emptyReloadTime = 0f;
 
     [Header("後座力 : 垂直 (度/發，往上)")]
     [Tooltip("連射的前幾發")]

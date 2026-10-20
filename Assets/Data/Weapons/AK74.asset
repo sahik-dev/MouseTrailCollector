@@ -14,21 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: AK74
   fullAuto: 1
-  damage: 45
+  damage: 50
   pellets: 1
   pelletSpread: 0
   range: 200
   fireInterval: 0.1
-  magazineSize: 30
-  reloadTime: 2.2
+  magazineSize: 31
+  reloadTime: 2.4
+  emptyReloadTime: 3.1
   verticalFirstShots: 10
-  verticalFirst: 0.6
-  verticalAfter: 0.4
-  horizontalStep: 0.24
+  verticalFirst: 0.3
+  verticalAfter: 0.2
+  horizontalStep: 0.15
   horizontalRightFrom: 12
   horizontalLeftFrom: 32
   horizontalEndAt: 50
-  horizontalRandom: 0.1
+  horizontalRandom: 0.05
   recoverDelay: 0.15
-  recoverSpeed: 20
+  recoverSpeed: 10
   modelKickBack: 0.03

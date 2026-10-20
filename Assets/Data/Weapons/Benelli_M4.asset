@@ -14,16 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: Benelli_M4
   fullAuto: 0
-  damage: 30
-  pellets: 8
+  damage: 23
+  pellets: 11
   pelletSpread: 2.5
   range: 200
-  fireInterval: 0.6
-  magazineSize: 7
+  fireInterval: 1.36
+  magazineSize: 5
   reloadTime: 2.5
+  emptyReloadTime: 3.5
   verticalFirstShots: 5
-  verticalFirst: 1
-  verticalAfter: 1
+  verticalFirst: 1.5
+  verticalAfter: 1.5
   horizontalStep: 0
   horizontalRightFrom: 6
   horizontalLeftFrom: 16

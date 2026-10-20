@@ -14,21 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: M1911
   fullAuto: 0
-  damage: 50
+  damage: 65
   pellets: 1
   pelletSpread: 0
   range: 200
   fireInterval: 0.143
-  magazineSize: 12
-  reloadTime: 1.2
+  magazineSize: 14
+  reloadTime: 0.8
+  emptyReloadTime: 0
   verticalFirstShots: 5
-  verticalFirst: 0.1
-  verticalAfter: 0.1
+  verticalFirst: 0.4
+  verticalAfter: 0.4
   horizontalStep: 0
   horizontalRightFrom: 6
   horizontalLeftFrom: 16
   horizontalEndAt: 25
-  horizontalRandom: 0.1
+  horizontalRandom: 0.05
   recoverDelay: 0.15
-  recoverSpeed: 10
+  recoverSpeed: 20
   modelKickBack: 0.03
