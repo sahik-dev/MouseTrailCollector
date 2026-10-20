@@ -125,14 +125,14 @@ MonoBehaviour:
   <CapsuleCollider>k__BackingField: {fileID: 7901344025037588819}
   <PlayerAnimator>k__BackingField: {fileID: 0}
   <MotorSettings>k__BackingField: {fileID: 0}
-  <Speed>k__BackingField: 5
+  <Speed>k__BackingField: 4.4
   <WalkSpeed>k__BackingField: 2.2
   <GroundAcceleration>k__BackingField: 45
   <GroundDeceleration>k__BackingField: 55
   <RotationDamping>k__BackingField: 12
   <AllowSprint>k__BackingField: 1
   <SprintActivation>k__BackingField: 0
-  <SprintSpeed>k__BackingField: 8
+  <SprintSpeed>k__BackingField: 6.6
   <AllowJump>k__BackingField: 1
   <JumpingForce>k__BackingField: 6.5
   <VariableJumpHeight>k__BackingField: 1
@@ -149,7 +149,7 @@ MonoBehaviour:
   <MaxFallSpeed>k__BackingField: 30
   <AllowCrouch>k__BackingField: 1
   <AllowProne>k__BackingField: 1
-  <CrouchSpeed>k__BackingField: 2.4
+  <CrouchSpeed>k__BackingField: 2
   <ProneSpeed>k__BackingField: 1.2
   <CrouchCapsuleHeight>k__BackingField: 1.15
   <ProneCapsuleHeight>k__BackingField: 0.55
@@ -466,7 +466,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.2
+  m_Radius: 0.25
   m_Height: 0.66
   m_Direction: 1
   m_Center: {x: 0, y: -0.03, z: 0}
