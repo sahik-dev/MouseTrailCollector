@@ -21,14 +21,14 @@ MonoBehaviour:
   fireInterval: 0.1
   magazineSize: 30
   reloadTime: 2.2
-  verticalFirstShots: 5
-  verticalFirst: 0.3
-  verticalAfter: 0.2
-  horizontalStep: 0.12
-  horizontalRightFrom: 6
-  horizontalLeftFrom: 16
-  horizontalEndAt: 25
-  horizontalRandom: 0.05
+  verticalFirstShots: 10
+  verticalFirst: 0.6
+  verticalAfter: 0.4
+  horizontalStep: 0.24
+  horizontalRightFrom: 12
+  horizontalLeftFrom: 32
+  horizontalEndAt: 50
+  horizontalRandom: 0.1
   recoverDelay: 0.15
-  recoverSpeed: 10
+  recoverSpeed: 20
   modelKickBack: 0.03

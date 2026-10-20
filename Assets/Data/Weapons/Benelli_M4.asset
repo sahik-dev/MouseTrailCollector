@@ -18,7 +18,7 @@ MonoBehaviour:
   pellets: 8
   pelletSpread: 2.5
   range: 200
-  fireInterval: 0.45
+  fireInterval: 0.6
   magazineSize: 7
   reloadTime: 2.5
   verticalFirstShots: 5
@@ -31,4 +31,4 @@ MonoBehaviour:
   horizontalRandom: 0
   recoverDelay: 0.15
   recoverSpeed: 10
-  modelKickBack: 0.03
+  modelKickBack: 1

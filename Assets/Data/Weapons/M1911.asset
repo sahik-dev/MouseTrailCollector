@@ -22,13 +22,13 @@ MonoBehaviour:
   magazineSize: 12
   reloadTime: 1.2
   verticalFirstShots: 5
-  verticalFirst: 0
-  verticalAfter: 0
+  verticalFirst: 0.1
+  verticalAfter: 0.1
   horizontalStep: 0
   horizontalRightFrom: 6
   horizontalLeftFrom: 16
   horizontalEndAt: 25
-  horizontalRandom: 0
+  horizontalRandom: 0.1
   recoverDelay: 0.15
   recoverSpeed: 10
   modelKickBack: 0.03
