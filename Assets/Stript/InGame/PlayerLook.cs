@@ -47,6 +47,24 @@ public class PlayerLook : MonoBehaviour
         pendingAssistDelta += delta;
     }
 
+    // ===== 後座力 =====
+    // 後座力是疊在滑鼠視角上的一層獨立偏移 (度)，不會改到 yaw / pitch，停火後自己回正
+    // x = 往右，y = 往上 ; 記錄器之後可以把它和滑鼠輸入分開存
+    public Vector2 RecoilOffset { get; private set; }
+
+    private float recoilRecoverDelay;
+    private float recoilRecoverSpeed;
+    private float timeSinceRecoil;
+
+    // recoverDelay : 最後一發後多久開始回正 (秒) ; recoverSpeed : 回正速度 (度/秒)
+    public void AddRecoil(Vector2 kick, float recoverDelay, float recoverSpeed)
+    {
+        RecoilOffset += kick;
+        recoilRecoverDelay = recoverDelay;
+        recoilRecoverSpeed = recoverSpeed;
+        timeSinceRecoil = 0f;
+    }
+
     // =============================
 
     void Start()
@@ -77,7 +95,11 @@ public class PlayerLook : MonoBehaviour
         pitch -= totalDelta.y * degreesPerCount; // 滑鼠往上 = 抬頭
         pitch = Mathf.Clamp(pitch, -maxPitch, maxPitch);
 
-        transform.rotation = Quaternion.Euler(pitch, yaw, 0f);
+        UpdateRecoilRecovery();
+
+        // 最終視角 = 滑鼠 (含輔助) 的角度 + 後座力偏移
+        float viewPitch = Mathf.Clamp(pitch - RecoilOffset.y, -maxPitch, maxPitch);
+        transform.rotation = Quaternion.Euler(viewPitch, yaw + RecoilOffset.x, 0f);
 
         UpdateEyeHeight();
 
@@ -86,6 +108,16 @@ public class PlayerLook : MonoBehaviour
         {
             ApplyFov();
         }
+    }
+
+    void UpdateRecoilRecovery()
+    {
+        if (RecoilOffset == Vector2.zero) return;
+
+        timeSinceRecoil += Time.deltaTime;
+        if (timeSinceRecoil < recoilRecoverDelay) return;
+
+        RecoilOffset = Vector2.MoveTowards(RecoilOffset, Vector2.zero, recoilRecoverSpeed * Time.deltaTime);
     }
 
     void UpdateEyeHeight()
