@@ -1676,6 +1676,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 524565165}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &547904313 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 879551139689297706, guid: f9ebddc774e381740b975be07f15dad6, type: 3}
+  m_PrefabInstance: {fileID: 3831511155047552199}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0e8cd6eccf4349438a7eb38773f9923, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
 --- !u!1 &573989629
 GameObject:
   m_ObjectHideFlags: 0
@@ -2359,6 +2370,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 794873812}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &799735551 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 140497572222575882, guid: f9ebddc774e381740b975be07f15dad6, type: 3}
+  m_PrefabInstance: {fileID: 3831511155047552199}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &815983305
 GameObject:
   m_ObjectHideFlags: 0
@@ -2902,6 +2918,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1402397389}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!20 &1486141219 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 7876713027733882114, guid: f9ebddc774e381740b975be07f15dad6, type: 3}
+  m_PrefabInstance: {fileID: 3831511155047552199}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1553659633
 GameObject:
   m_ObjectHideFlags: 0
@@ -3741,6 +3762,10 @@ PrefabInstance:
       propertyPath: spawner
       value: 
       objectReference: {fileID: 727757762}
+    - target: {fileID: 7732910103433979680, guid: f9ebddc774e381740b975be07f15dad6, type: 3}
+      propertyPath: <AllowDash>k__BackingField
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8881686795909946582, guid: f9ebddc774e381740b975be07f15dad6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3784,13 +3809,55 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 140497572222575882, guid: f9ebddc774e381740b975be07f15dad6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4147227459518174560}
+    - targetCorrespondingSourceObject: {fileID: 140497572222575882, guid: f9ebddc774e381740b975be07f15dad6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4147227459518174559}
   m_SourcePrefab: {fileID: 100100000, guid: f9ebddc774e381740b975be07f15dad6, type: 3}
 --- !u!4 &4147227459518174557 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8881686795909946582, guid: f9ebddc774e381740b975be07f15dad6, type: 3}
   m_PrefabInstance: {fileID: 3831511155047552199}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4147227459518174559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 799735551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 933227a32aaccbb479622ad6814d2780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AimAssist
+  perceptor: {fileID: 4147227459518174560}
+  playerLook: {fileID: 547904313}
+  minFov: 3
+  maxFov: 15
+  trackSpeed: {x: 2, y: 30}
+  minSensitivityScale: 0.1
+  innerAngle: 2
+--- !u!114 &4147227459518174560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 799735551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ab130dbf846dca43aef48810a10ac26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPerceptor
+  spawner: {fileID: 727757762}
+  viewCamera: {fileID: 1486141219}
+  playerRoot: {fileID: 4147227459518174557}
+  maxOccludedRatio: 0.25
+  showDebug: 1
 --- !u!1001 &4458914454911198105
 PrefabInstance:
   m_ObjectHideFlags: 0
