@@ -15,6 +15,6 @@ ExportedObj/
 *.userprefs
 *.unityproj
 *.DS_Store
-*.Mouse trail collector.sln
-*.MouseTrailCollector.slnx
+*Mouse trail collector.sln
+*MouseTrailCollector.slnx
 *.vsconfig
