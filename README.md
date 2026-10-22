@@ -1,6 +1,6 @@
 # Mouse Trail Collector
 
-一個收集 FPS 瞄準軌跡的資料蒐集器。同時記錄「人手瞄準」與「模擬 AI 視覺輔助瞄準」的滑鼠軌跡，用來訓練能辨識 AI 視覺型外掛的機器學習模型。
+一個收集 FPS 瞄準軌跡的資料蒐集器。主要記錄「人手瞄準」與「模擬 AI 視覺輔助瞄準」的滑鼠軌跡，用來訓練能辨識 AI 視覺型外掛的機器學習模型。
 
 ![StartUI 畫面](png/001.png)
 
@@ -27,8 +27,8 @@
 | 模擬視覺模型（遮擋判定、刷新率取樣、延遲） | 完成 |
 | 輔助瞄準：平滑跟槍 | 完成 |
 | 輔助瞄準：動態靈敏度 | 調整中 |
-| 軌跡記錄器與資料匯出 | 未開始 |
-| 正式地圖：沙漠 | 可遊玩 |
+| 軌跡記錄器、暫停選單、關遊戲時自動打包 | 開發中 |
+| 正式地圖：沙漠 | 完成 |
 | 正式地圖：森林、地下室 | 未開始 |
 
 ---
@@ -46,7 +46,7 @@
 | 滑鼠左鍵 | 開槍 |
 | R | 換彈（子彈打完時扣板機也會自動換彈） |
 | 1 ~ 4 | 切換武器（僅測試模式） |
-| Esc | 回到 StartUI |
+| Esc | 暫停（繼續 / 回到主畫面） |
 
 畫面上的箭頭會指向敵人所在的方向，方便在有障礙物的地圖裡找到敵人。
 
@@ -106,7 +106,9 @@
 - StartUI 上的設定（ID、靈敏度、FOV、輔助設定、地圖與武器）
 - 回合中的滑鼠移動、按鍵、開槍與命中，以及敵人的位置
 
-所有資料只存在你的電腦裡，**不會自動上傳**。遊玩結束後由你自行匯出成 zip 檔，透過 Discord 回傳。若想撤回資料，請在 Discord 聯絡我們。
+每打倒一隻敵人算一回合，每回合存一份當下的設定和軌跡；打到一半就離開的回合不會保存。暫停期間不記錄。
+
+所有資料只存在你的電腦裡，**不會自動上傳**。關掉遊戲時，所有回合會自動打包成**桌面上的 `MouseTrail_<ID>_<日期時間>.zip`**，把它傳到 Discord 就完成了。zip 是一般的壓縮檔，你可以先打開確認內容，裡面附有資料說明（[資料集說明](Docs/Dataset.md)）。若想撤回資料，請在 Discord 聯絡我們。
 
 匿名貢獻者不需要填 ID；若希望出現在貢獻者名單中，可以在 StartUI 填寫自定義 ID。
 
@@ -151,6 +153,7 @@ Assets/
       ├─ ApexMovementRules.cs    把 MotionCore 的移動調成 Apex 手感 (只有 W 自動奔跑、落地接滑鏟)
       ├─ EnemyIndicator.cs       敵人方位箭頭
       ├─ EnemyHealthBar.cs       敵人血條
+      ├─ PauseMenu.cs            Esc 暫停選單
       ├─ Weapon/
       │  ├─ WeaponData.cs        一把槍的數值 (ScriptableObject)
       │  ├─ HitscanWeapon.cs     開火、命中判定、彈匣、換彈、後座力
@@ -165,8 +168,19 @@ Assets/
       ├─ Assist/
       │  ├─ EnemyPerceptor.cs    模擬視覺模型 (遮擋、刷新率取樣、延遲)
       │  └─ AimAssist.cs         平滑跟槍、動態靈敏度
+      ├─ Record/
+      │  ├─ InputEventCapture.cs 逐筆抓原始滑鼠與按鍵事件 (各自帶時間戳)
+      │  ├─ RoundRecorder.cs     一隻敵人一回合，寫出 config / mouse / frames / events
+      │  ├─ RoundConfig.cs       config_N.json 的內容
+      │  ├─ CsvWriter.cs         寫 CSV (完成才存，沒打完就刪掉)
+      │  ├─ SessionStorage.cs    這次執行的資料夾，關遊戲時打包到桌面
+      │  └─ DatasetReadme.cs     打包進 zip 的資料說明 (同 Docs/Dataset.md)
       └─ Test/                   測試場景專用腳本
+Docs/
+└─ Dataset.md                    資料集說明 (欄位、單位、模擬視覺模型)
 ```
+
+資料的欄位與格式說明見 [Docs/Dataset.md](Docs/Dataset.md)。
 
 機器人使用和玩家相同的 MotionCore 角色控制器，只是把輸入來源換成 AI，因此兩者的移動物理完全一樣。
 

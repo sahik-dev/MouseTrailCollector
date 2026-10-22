@@ -26,6 +26,9 @@ public class BotSpawner : MonoBehaviour
     // 目前活著的機器人，倒下到重生之間是 null (給方位指示等 UI 用)
     public BotHealth CurrentBot { get; private set; }
 
+    // 新的一隻生成時通知 (記錄器用來開始一回合)
+    public event System.Action<BotHealth> BotSpawned;
+
     void Start()
     {
         Spawn();
@@ -44,6 +47,7 @@ public class BotSpawner : MonoBehaviour
         {
             health.Died += OnBotDied;
             CurrentBot = health;
+            BotSpawned?.Invoke(health);
         }
     }
 
