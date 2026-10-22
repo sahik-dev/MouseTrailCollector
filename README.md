@@ -104,7 +104,7 @@
 
 - 螢幕解析度與更新率
 - StartUI 上的設定（ID、靈敏度、FOV、輔助設定、地圖與武器）
-- 回合中的滑鼠移動、按鍵、開槍與命中，以及敵人的位置
+- 回合中的滑鼠移動、開槍與命中，以及你和敵人的位置與移動（不記錄鍵盤按鍵）
 
 每打倒一隻敵人算一回合，每回合存一份當下的設定和軌跡；打到一半就離開的回合不會保存。暫停期間不記錄。
 
@@ -112,7 +112,7 @@
 
 匿名貢獻者不需要填 ID；若希望出現在貢獻者名單中，可以在 StartUI 填寫自定義 ID。
 
-StartUI 顯示的滑鼠回報率，是在 StartUI 開啟期間透過 Windows 的低階滑鼠鉤子（`WH_MOUSE_LL`）量測滑鼠事件的間隔算出來的；只計算間隔、不儲存任何內容，離開 StartUI 就會解除。
+本程式透過 Windows 的 Raw Input 讀取滑鼠的原始回報（遊戲視角也是用這份資料），以取得每一筆回報的精確時間。**只有遊戲視窗在前景時才會讀取**；切到其他視窗時，滑鼠的任何操作都不會被記錄，關閉遊戲後就會解除。StartUI 顯示的滑鼠回報率也是用這份資料算出來的，在 StartUI 時只顯示、不儲存。
 
 ---
 
@@ -123,7 +123,7 @@ StartUI 顯示的滑鼠回報率，是在 StartUI 開啟期間透過 Windows 的
 - Unity **6000.5.8f1**
 - Universal Render Pipeline（URP）
 - Input System（新版輸入系統）
-- 目前只支援 Windows（回報率偵測使用 Win32 API）
+- 目前只支援 Windows（滑鼠輸入使用 Win32 Raw Input；其他平台會退回 Unity 的輸入，但無法開始收集資料）
 
 ### 開啟方式
 
@@ -146,7 +146,9 @@ Assets/
 ├─ Data/Weapons/                 四把槍的數值 (WeaponData 資產)
 └─ Stript/
    ├─ Common/
-   │  └─ GameSettings.cs         StartUI 與遊戲場景共用的設定 (存成 JSON)
+   │  ├─ GameSettings.cs         StartUI 與遊戲場景共用的設定 (存成 JSON)
+   │  ├─ RawMouseInput.cs        Raw Input : 背景執行緒接收每一筆滑鼠回報並蓋時間戳，視角與記錄器共用
+   │  └─ RawInputProbe.cs        Raw Input 除錯工具 (開發用，F9 存原始資料)
    ├─ StartUI_Interactions/      StartUI 上每個 UI 功能各一支小腳本
    └─ InGame/
       ├─ PlayerLook.cs           第一人稱視角、靈敏度與 FOV 換算、後座力與輔助接口
@@ -169,7 +171,6 @@ Assets/
       │  ├─ EnemyPerceptor.cs    模擬視覺模型 (遮擋、刷新率取樣、延遲)
       │  └─ AimAssist.cs         平滑跟槍、動態靈敏度
       ├─ Record/
-      │  ├─ InputEventCapture.cs 逐筆抓原始滑鼠與按鍵事件 (各自帶時間戳)
       │  ├─ RoundRecorder.cs     一隻敵人一回合，寫出 config / mouse / frames / events
       │  ├─ RoundConfig.cs       config_N.json 的內容
       │  ├─ CsvWriter.cs         寫 CSV (完成才存，沒打完就刪掉)

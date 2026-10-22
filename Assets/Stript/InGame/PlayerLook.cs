@@ -90,8 +90,8 @@ public class PlayerLook : MonoBehaviour
 
     void Update()
     {
-        // 暫停時不讀滑鼠，視角不會跟著轉
-        Vector2 mouseDelta = Mouse.current != null && !PauseMenu.IsPaused ? Mouse.current.delta.ReadValue() : Vector2.zero;
+        // 玩家輸入來自 Raw Input (跟記錄器寫進 mouse_N.csv 的是同一份) ; 暫停時不讀，視角不會跟著轉
+        Vector2 mouseDelta = PauseMenu.IsPaused ? Vector2.zero : RawMouseInput.FrameDelta;
 
         LastMouseDelta = mouseDelta;
         LastAssistDelta = pendingAssistDelta;

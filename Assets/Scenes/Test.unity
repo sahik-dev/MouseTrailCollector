@@ -3918,9 +3918,6 @@ PrefabInstance:
       addedObject: {fileID: 4147227459518174559}
     - targetCorrespondingSourceObject: {fileID: 140497572222575882, guid: f9ebddc774e381740b975be07f15dad6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4147227459518174569}
-    - targetCorrespondingSourceObject: {fileID: 140497572222575882, guid: f9ebddc774e381740b975be07f15dad6, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 4147227459518174568}
     - targetCorrespondingSourceObject: {fileID: 7046281255111100262, guid: f9ebddc774e381740b975be07f15dad6, type: 3}
       insertIndex: -1
@@ -4034,27 +4031,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoundRecorder
   spawner: {fileID: 727757762}
-  inputCapture: {fileID: 4147227459518174569}
   playerLook: {fileID: 547904313}
   playerController: {fileID: 4147227459518174564}
   loadout: {fileID: 644171849}
   perceptor: {fileID: 4147227459518174560}
   aimAssist: {fileID: 4147227459518174559}
   recordInTestMode: 1
---- !u!114 &4147227459518174569
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 799735551}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8552a1057f97a9d42a7f1354ea2c95ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InputEventCapture
-  trackedKeys: 250000000f0000002100000012000000010000003300000020000000290000002a0000002b0000002c000000
-  showDebug: 1
 --- !u!1001 &4458914454911198105
 PrefabInstance:
   m_ObjectHideFlags: 0

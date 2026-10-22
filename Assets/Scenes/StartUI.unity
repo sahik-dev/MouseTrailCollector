@@ -5950,6 +5950,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Polling
   pollingDisplay: {fileID: 1859848480}
   updateInterval: 0.5
+  idleTimeout: 2
 --- !u!114 &577747346
 MonoBehaviour:
   m_ObjectHideFlags: 0

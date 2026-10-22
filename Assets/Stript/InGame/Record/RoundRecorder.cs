@@ -12,7 +12,6 @@ public class RoundRecorder : MonoBehaviour
     [Header("參照")]
     [Tooltip("場景裡的 BotSpawner")]
     public BotSpawner spawner;
-    public InputEventCapture inputCapture;
     public PlayerLook playerLook;
     public PlayerController playerController;
     public WeaponLoadout loadout;
@@ -48,11 +47,6 @@ public class RoundRecorder : MonoBehaviour
         if (!active) return;
 
         if (spawner != null) spawner.BotSpawned += StartRound;
-        if (inputCapture != null)
-        {
-            inputCapture.MouseEvent += OnMouseEvent;
-            inputCapture.KeyEvent += OnKeyEvent;
-        }
 
         // 機器人已經先生成了的話，直接從它開始
         if (spawner != null && spawner.CurrentBot != null) StartRound(spawner.CurrentBot);
@@ -61,11 +55,6 @@ public class RoundRecorder : MonoBehaviour
     void OnDisable()
     {
         if (spawner != null) spawner.BotSpawned -= StartRound;
-        if (inputCapture != null)
-        {
-            inputCapture.MouseEvent -= OnMouseEvent;
-            inputCapture.KeyEvent -= OnKeyEvent;
-        }
         SubscribeWeapon(null);
 
         // 離開場景或關遊戲 : 沒打完的回合不存
@@ -87,7 +76,7 @@ public class RoundRecorder : MonoBehaviour
             config = RoundConfig.Create(index),
             mouse = new CsvWriter(Path.Combine(folder, $"mouse_{index}.csv"), "t,dx,dy,left"),
             frames = new CsvWriter(Path.Combine(folder, $"frames_{index}.csv"), FrameHeader),
-            events = new CsvWriter(Path.Combine(folder, $"events_{index}.csv"), "t,type,key,weapon,part,damage,bot_hp,ammo"),
+            events = new CsvWriter(Path.Combine(folder, $"events_{index}.csv"), "t,type,weapon,part,damage,bot_hp,ammo"),
         };
 
         if (perceptor != null && perceptor.viewCamera != null) round.config.cameraVerticalFov = perceptor.viewCamera.fieldOfView;
@@ -101,12 +90,12 @@ public class RoundRecorder : MonoBehaviour
     {
         if (round == null || round.bot != bot) return;
         bot.Died -= OnBotDied;
-        WriteEvent("kill");
-        round.finishing = true;
+        round.finishing = true; // kill 等到這一幀結束才寫，排在致命那一發的 hit 後面
     }
 
     void FinishRound()
     {
+        WriteEvent("kill");
         RoundConfig c = round.config;
         c.endTime = Now;
         c.duration = c.endTime - c.startTime;
@@ -166,7 +155,11 @@ public class RoundRecorder : MonoBehaviour
         if (reloading && !wasReloading) WriteEvent("reload_start");
         wasReloading = reloading;
 
-        if (!paused) WriteFrame(weapon);
+        if (!paused)
+        {
+            WriteMouseEvents();
+            WriteFrame(weapon);
+        }
 
         if (round.finishing) FinishRound();
     }
@@ -231,16 +224,14 @@ public class RoundRecorder : MonoBehaviour
 
     // ===== 事件 =====
 
-    void OnMouseEvent(double t, Vector2 delta, bool left)
+    // 這一幀 Raw Input 收到的每一筆原始回報 (時間是各自到達的時間，不是幀時間)
+    // 跟 PlayerLook 用的是同一份，所以加總會等於 frames 的 mouse_dx / mouse_dy
+    void WriteMouseEvents()
     {
-        if (round == null || PauseMenu.IsPaused) return;
-        round.mouse.Add(t).Add(delta.x).Add(delta.y).Add(left).EndRow();
-    }
-
-    void OnKeyEvent(double t, string key, bool down)
-    {
-        if (round == null || PauseMenu.IsPaused) return;
-        WriteEvent(down ? "key_down" : "key_up", key, t);
+        foreach (RawMouseInput.Event e in RawMouseInput.FrameEvents)
+        {
+            round.mouse.Add(e.t).Add(e.dx).Add(e.dy).Add(e.left).EndRow();
+        }
     }
 
     void SubscribeWeapon(HitscanWeapon weapon)
@@ -269,16 +260,16 @@ public class RoundRecorder : MonoBehaviour
     {
         if (round == null) return;
         round.config.hits++;
-        WriteEvent("hit", null, Now, part.ToString(), damage);
+        WriteEvent("hit", part.ToString(), damage);
     }
 
-    void WriteEvent(string type, string key = null, double t = -1, string part = null, float damage = -1f)
+    void WriteEvent(string type, string part = null, float damage = -1f)
     {
         if (round == null) return;
 
         HitscanWeapon weapon = loadout != null ? loadout.Current : null;
         CsvWriter w = round.events;
-        w.Add(t >= 0 ? t : Now).Add(type).Add(key).Add(weapon != null && weapon.data != null ? weapon.data.weaponName : "").Add(part);
+        w.Add(Now).Add(type).Add(weapon != null && weapon.data != null ? weapon.data.weaponName : "").Add(part);
         if (damage >= 0f) w.Add(damage); else w.Empty();
         w.Add(round.bot != null ? round.bot.Health : 0f).Add(weapon != null ? weapon.Ammo : 0);
         w.EndRow();
