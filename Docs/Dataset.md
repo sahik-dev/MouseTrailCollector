@@ -14,13 +14,16 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 ├─ frames_0.csv       第 0 回合每一幀的狀態
 ├─ events_0.csv       第 0 回合的離散事件
 ├─ config_1.json      第 1 回合的設定與摘要
-└─ mouse_1...         第 1 回合...
+├─ mouse_1...         第 1 回合...
+└─ recovered/         (只有上次沒正常關閉遊戲時才有)
+   └─ <yyyyMMdd_HHmmss>/   上次沒打包的那次執行，裡面的結構跟外層一樣
 ```
 
 - **一回合 = 一隻敵人**：從敵人出現開始，到敵人被擊倒為止。
 - 只收錄完整打完的回合；打到一半就離開的回合不會出現。
 - 同一個 zip 裡的回合，設定可能不同，因為玩家可以中途回主畫面調整，所以每一回合都有自己的 `config_N.json`。
 - 測試模式不會產生資料。
+- 如果上次遊戲當機或被強制關閉，那次已完成的回合會在這次關遊戲時一起打包，放在 `recovered/<那次的開始時間>/`。**每個資料夾的時間軸各自獨立**（各自從那次遊戲啟動開始算），回合編號也各自從 0 開始，所以不要跨資料夾比較時間。
 
 ## 慣例
 
@@ -71,10 +74,9 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 | | `view_yaw`、`view_pitch` | 畫面實際的視角 = 前兩組相加 |
 | 輸入 | `mouse_dx`、`mouse_dy` | 這一幀套用的所有滑鼠回報總和（= `mouse_N.csv` 中這一幀內的 `dx`、`dy` 加總） |
 | | `assist_dx`、`assist_dy` | 平滑跟槍這一幀加上的量（滑鼠單位），每一幀套用一次 |
-| | `sens_scale` | 動態靈敏度的倍率，1 = 沒有作用 |
 | 玩家 | `px`、`py`、`pz` | 位置 |
 | | `vx`、`vy`、`vz` | 速度 |
-| | `state` | 移動狀態（MotionCore 的狀態名稱）：Idle / Moving / Jumping / Falling / Crouching / PlayerSlide（滑鏟）/ Sliding（斜坡下滑）/ Vaulting（翻越） |
+| | `state` | 移動狀態（MotionCore 的狀態名稱）：Idle / Moving / Jumping / Falling / Crouching / Prone（趴下）/ PlayerSlide（滑鏟）/ Sliding（斜坡下滑）/ Vaulting（翻越） |
 | 敵人 | `bx`、`by`、`bz` | 位置 |
 | | `bvx`、`bvy`、`bvz` | 速度 |
 | | `bot_hp` | 剩餘血量（滿血 500） |
@@ -85,7 +87,7 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 | 外掛拿到的結果 | `out_detected` | 經過取樣與延遲後，外掛手上的結果有沒有偵測到 |
 | | `out_err_x`、`out_err_y` | 外掛手上的角度誤差（是擷取當時的舊畫面） |
 | | `out_age_ms` | 這份結果是多久以前擷取的（毫秒），也就是外掛手上的資訊有多舊 |
-| | `out_delay_ms` | 這份結果的延遲 |
+| | `out_delay_ms` | 這份結果實際的延遲（已包含抖動） |
 | 輔助 | `assist_engaged` | 這一幀輔助有沒有作用 |
 | | `assist_fov` | 輔助作用範圍半徑（度） |
 | 武器 | `ammo` | 彈匣剩餘 |
@@ -110,9 +112,10 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 | `hit` | 命中一次（霰彈的每顆彈丸各記一次） |
 | `kill` | 敵人倒下，回合結束 |
 | `reload_start` | 開始換彈 |
-| `pause` / `resume` | 暫停 / 繼續。暫停期間 mouse 和 frames 不會有資料 |
+| `pause` / `resume` | 暫停 / 繼續。按 Esc 或切出遊戲視窗（Alt+Tab 等）都會暫停。暫停期間 mouse 和 frames 不會有資料，`pause` 的時間是真正開始暫停的時間 |
+| `prone_start` / `prone_end` | 開始趴下 / 結束趴下（站起或蹲起）。按 Z 切換。回合開始時已經趴著的話，會在 `round_start` 之後立刻補一筆 `prone_start`；回合結束時還趴著的話不會有 `prone_end` |
 
-不記錄鍵盤按鍵。玩家的移動用 `frames_N.csv` 的位置、速度和 `state` 表示，這是物理引擎實際算出的結果（包含加速度、滑鏟、空中轉向），比按鍵本身更能描述「畫面相對於玩家怎麼動」。
+不記錄鍵盤按鍵（`prone_start` / `prone_end` 是姿勢改變的事件，不是按鍵事件）。玩家的移動用 `frames_N.csv` 的位置、速度和 `state` 表示，這是物理引擎實際算出的結果（包含加速度、滑鏟、空中轉向），比按鍵本身更能描述「畫面相對於玩家怎麼動」。
 
 ## `config_N.json`：回合設定與摘要
 
@@ -120,10 +123,10 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 |---|---|
 | `contributorID` | 貢獻者 ID，匿名時為 `Anonymous` |
 | `sensitivity`、`fov` | 靈敏度、FOV（以 4:3 畫面為基準的水平 FOV，跟 Apex 相同） |
-| `assistMode` | 0 = 無輔助、1 = 平滑跟槍、2 = 動態靈敏度 |
+| `assistMode` | 0 = 無輔助、1 = 平滑跟槍 |
 | `assistStrength` | 輔助強度 1–100（無輔助時為 0） |
-| `assistDelayMs`、`assistDelayJitter` | 模擬辨識延遲（ms）、是否加上 ±5ms 抖動 |
-| `disableHorizontalAssist`、`disableVerticalAssist` | 是否停用水平 / 垂直方向的輔助 |
+| `assistDelayMs`、`assistDelayJitterMs` | 模擬辨識延遲（ms）、延遲抖動範圍：每次取樣的延遲在 ±N ms 內均勻隨機（0 = 不抖動；延遲不會小於 0） |
+| `disableHorizontalAssist`、`disableVerticalAssist` | 是否停用水平 / 垂直方向的輔助。兩個都勾等於沒有輔助，會存成 `assistMode = 0`，所以不會同時為 true；無輔助時兩者一律為 false |
 | `map`、`weapon` | 地圖、武器 |
 | `screenWidth`、`screenHeight`、`refreshRate` | 解析度與螢幕刷新率 |
 | `roundIndex` | 回合編號（同一次執行中由 0 往上加） |
@@ -140,7 +143,7 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 有輔助的回合中，輔助使用的敵人位置來自「模擬 AI 視覺模型」。它直接讀取敵人的骨架位置（完美感知器），只加上三個真實外掛本來就有的限制，**不做插值或預測**：
 
 1. **依螢幕刷新率取樣**：外掛是擷取畫面，畫面一秒只更新刷新率那麼多次。
-2. **辨識延遲**：擷取 → 辨識 → 輸出需要時間，延遲值記錄在 `assistDelayMs`。
+2. **辨識延遲**：擷取 → 辨識 → 輸出需要時間，延遲值記錄在 `assistDelayMs`；推論時間不穩定的程度記錄在 `assistDelayJitterMs`，每次實際的延遲記錄在 frames 的 `out_delay_ms`。
 3. **被擋住 25% 以上就偵測不到**：視覺辨識看不到被遮住的目標。
 
 `truth_*` 是每一幀的真實狀態，`out_*` 是外掛實際拿到、拿來輔助的結果。兩者的差距就是上面三個限制造成的。
@@ -157,7 +160,7 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 ## 分析時要注意
 
 - **後座力與玩家輸入是分開的**：`mouse_*` 只有手的動作。玩家往下拉，可能是在壓槍，也可能是在追蹤目標，要對照 `recoil_*` 來判斷。
-- **輔助後的軌跡** = 玩家輸入 ＋ `assist_*`（平滑跟槍），或是玩家輸入 × `sens_scale`（動態靈敏度）。
+- **輔助後的軌跡** = 玩家輸入 ＋ `assist_*`（平滑跟槍）。
 - **玩家輸入與輔助的頻率不同**：`mouse_N.csv` 是原始回報（不等間隔），`assist_*` 是每幀一次。要比較兩者時，可以把滑鼠回報依 `t` 歸到所屬的幀（加總後就是 `mouse_dx`、`mouse_dy`）。
 - **相對於視角的移動**：用 `yaw` 把 `vx`、`vz` 轉到視角座標，就能得到玩家往準心左右、前後移動的速度。
 - 每一回合的開頭通常包含「找敵人」的轉身，可以用 `truth_detected` 或螢幕座標，把「找人」和「追蹤瞄準」兩段切開。

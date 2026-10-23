@@ -118,7 +118,7 @@ MonoBehaviour:
   _stepUpColor: {r: 1, g: 0.72, b: 0.2, a: 1}
   _velocityColor: {r: 0.95, g: 0.15, b: 1, a: 1}
   _movementColor: {r: 0.2, g: 0.8, b: 1, a: 1}
-  inputSourceBehaviour: {fileID: 0}
+  inputSourceBehaviour: {fileID: 1926671729654994815}
   movementEventSpeedThreshold: 0.15
   <RigidBody>k__BackingField: {fileID: 6888992748384763470}
   <InputHandler>k__BackingField: {fileID: 0}
@@ -222,7 +222,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfef044fbd098624a8fcf6725e922a34, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BotBrain
-  target: {fileID: 0}
+  target: {fileID: 8881686795909946582, guid: f9ebddc774e381740b975be07f15dad6, type: 3}
   areaCenter: {x: 0, y: 0, z: 0}
   areaRadius: 15
   strafeDuration: {x: 0.3, y: 1.2}

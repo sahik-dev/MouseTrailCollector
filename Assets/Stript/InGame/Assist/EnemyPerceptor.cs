@@ -42,16 +42,19 @@ public class EnemyPerceptor : MonoBehaviour
     private float sampleInterval;
     private float nextSampleTime;
     private int baseDelayMs;
-    private bool delayJitter;
+    private int jitterMs;
     private readonly Queue<Detection> pending = new Queue<Detection>();
     private readonly List<Vector3> samplePoints = new List<Vector3>();
     private readonly RaycastHit[] hitBuffer = new RaycastHit[16];
 
     void Start()
     {
+        // prefab 存不住場景物件的參照 : 沒拖的話自動找場景裡的 BotSpawner (新地圖不用再手動接)
+        if (spawner == null) spawner = FindAnyObjectByType<BotSpawner>();
+
         GameSettings settings = GameSettings.Load();
         baseDelayMs = settings.assistDelayMs;
-        delayJitter = settings.assistDelayJitter;
+        jitterMs = settings.assistDelayJitterMs;
 
         int refreshRate = settings.refreshRate > 0 ? settings.refreshRate : 60;
         sampleInterval = 1f / refreshRate;
@@ -66,9 +69,9 @@ public class EnemyPerceptor : MonoBehaviour
         {
             nextSampleTime = Time.time + sampleInterval;
 
-            // 抖動 : 每次取樣 ±5ms
+            // 抖動 : 每次取樣的延遲在 ±jitterMs 內隨機 (模擬視覺模型推論時間不穩) ; 不會小於 0
             Detection sample = Truth;
-            sample.delay = Mathf.Max(0f, baseDelayMs + (delayJitter ? Random.Range(-5f, 5f) : 0f)) / 1000f;
+            sample.delay = Mathf.Max(0f, baseDelayMs + Random.Range(-jitterMs, (float)jitterMs)) / 1000f;
             pending.Enqueue(sample);
         }
 

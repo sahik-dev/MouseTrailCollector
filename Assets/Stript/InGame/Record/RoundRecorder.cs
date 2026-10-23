@@ -10,7 +10,7 @@ using CharacterMovement;
 public class RoundRecorder : MonoBehaviour
 {
     [Header("參照")]
-    [Tooltip("場景裡的 BotSpawner")]
+    [Tooltip("場景裡的 BotSpawner (沒拖會自動找)")]
     public BotSpawner spawner;
     public PlayerLook playerLook;
     public PlayerController playerController;
@@ -46,7 +46,10 @@ public class RoundRecorder : MonoBehaviour
         active = !settings.isTest || recordInTestMode;
         if (!active) return;
 
+        // prefab 存不住場景物件的參照 : 沒拖的話自動找場景裡的 BotSpawner (新地圖不用再手動接)
+        if (spawner == null) spawner = FindAnyObjectByType<BotSpawner>();
         if (spawner != null) spawner.BotSpawned += StartRound;
+        if (playerController != null) playerController.StanceChanged += OnStanceChanged;
 
         // 機器人已經先生成了的話，直接從它開始
         if (spawner != null && spawner.CurrentBot != null) StartRound(spawner.CurrentBot);
@@ -55,6 +58,7 @@ public class RoundRecorder : MonoBehaviour
     void OnDisable()
     {
         if (spawner != null) spawner.BotSpawned -= StartRound;
+        if (playerController != null) playerController.StanceChanged -= OnStanceChanged;
         SubscribeWeapon(null);
 
         // 離開場景或關遊戲 : 沒打完的回合不存
@@ -84,6 +88,17 @@ public class RoundRecorder : MonoBehaviour
 
         bot.Died += OnBotDied;
         WriteEvent("round_start");
+
+        // 回合開始時已經趴著，先補一筆，讓 events 裡的趴下都有開始和結束
+        if (playerController != null && playerController.CurrentStance == PlayerStance.Prone) WriteEvent("prone_start");
+    }
+
+    // 趴下 (Z 切換) : 進入趴姿記 prone_start，離開趴姿 (站起或蹲起) 記 prone_end
+    void OnStanceChanged(PlayerStance previous, PlayerStance current)
+    {
+        if (round == null) return;
+        if (current == PlayerStance.Prone) WriteEvent("prone_start");
+        else if (previous == PlayerStance.Prone) WriteEvent("prone_end");
     }
 
     void OnBotDied(BotHealth bot)
@@ -107,7 +122,7 @@ public class RoundRecorder : MonoBehaviour
         round.events.Commit();
         File.WriteAllText(Path.Combine(SessionStorage.Folder, $"config_{c.roundIndex}.json"), JsonUtility.ToJson(c, true));
 
-        SessionStorage.MarkRoundSaved();
+        SessionStorage.MarkRoundSaved(c.assistMode);
         Debug.Log($"第 {c.roundIndex} 回合已存檔 ({c.duration:F1} 秒，{c.mouseEvents} 筆滑鼠事件，{c.frames} 幀)");
         round = null;
     }
@@ -140,8 +155,9 @@ public class RoundRecorder : MonoBehaviour
             wasPaused = paused;
             if (paused)
             {
-                round.pauseStart = Now;
-                WriteEvent("pause");
+                // 用真正開始暫停的時間 : 切出視窗時遊戲會停住，等切回來才跑到這裡
+                round.pauseStart = PauseMenu.PauseStartTime;
+                WriteEvent("pause", null, -1f, round.pauseStart);
             }
             else
             {
@@ -166,7 +182,7 @@ public class RoundRecorder : MonoBehaviour
 
     const string FrameHeader =
         "t,dt,yaw,pitch,recoil_x,recoil_y,view_yaw,view_pitch," +
-        "mouse_dx,mouse_dy,assist_dx,assist_dy,sens_scale," +
+        "mouse_dx,mouse_dy,assist_dx,assist_dy," +
         "px,py,pz,vx,vy,vz,state," +
         "bx,by,bz,bvx,bvy,bvz,bot_hp," +
         "truth_detected,truth_visible,truth_err_x,truth_err_y,truth_screen_x,truth_screen_y," +
@@ -187,7 +203,7 @@ public class RoundRecorder : MonoBehaviour
         // 這一幀的輸入
         Vector2 mouse = playerLook != null ? playerLook.LastMouseDelta : Vector2.zero;
         Vector2 assist = playerLook != null ? playerLook.LastAssistDelta : Vector2.zero;
-        w.Add(mouse.x).Add(mouse.y).Add(assist.x).Add(assist.y).Add(playerLook != null ? playerLook.sensitivityScale : 1f);
+        w.Add(mouse.x).Add(mouse.y).Add(assist.x).Add(assist.y);
 
         // 玩家
         Vector3 p = playerController != null ? playerController.transform.position : Vector3.zero;
@@ -263,13 +279,13 @@ public class RoundRecorder : MonoBehaviour
         WriteEvent("hit", part.ToString(), damage);
     }
 
-    void WriteEvent(string type, string part = null, float damage = -1f)
+    void WriteEvent(string type, string part = null, float damage = -1f, double time = -1)
     {
         if (round == null) return;
 
         HitscanWeapon weapon = loadout != null ? loadout.Current : null;
         CsvWriter w = round.events;
-        w.Add(Now).Add(type).Add(weapon != null && weapon.data != null ? weapon.data.weaponName : "").Add(part);
+        w.Add(time >= 0 ? time : Now).Add(type).Add(weapon != null && weapon.data != null ? weapon.data.weaponName : "").Add(part);
         if (damage >= 0f) w.Add(damage); else w.Empty();
         w.Add(round.bot != null ? round.bot.Health : 0f).Add(weapon != null ? weapon.Ammo : 0);
         w.EndRow();

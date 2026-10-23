@@ -16,6 +16,12 @@ public class EnemyHealthBar : MonoBehaviour
     private float centerX;
     private float shownRatio = -1f;
 
+    void Start()
+    {
+        // prefab 存不住場景物件的參照 : 沒拖的話自動找場景裡的 BotSpawner (新地圖不用再手動接)
+        if (spawner == null) spawner = FindAnyObjectByType<BotSpawner>();
+    }
+
     void Awake()
     {
         if (fill != null)

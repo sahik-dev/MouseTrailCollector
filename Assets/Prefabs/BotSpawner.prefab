@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BotSpawner
   botPrefab: {fileID: 1926671729654994815, guid: 0ae3dc811e1c0494ca2561789234b9ef, type: 3}
-  player: {fileID: 0}
+  player: {fileID: 8881686795909946582, guid: f9ebddc774e381740b975be07f15dad6, type: 3}
   spawnRadius: 18
   minDistanceFromPlayer: 8
   respawnDelay: 1.5

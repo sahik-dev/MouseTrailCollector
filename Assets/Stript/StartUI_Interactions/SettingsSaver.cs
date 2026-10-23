@@ -26,7 +26,9 @@ public class SettingsSaver : MonoBehaviour
     public Toggle disableHorizontalToggle;
     public Toggle disableVerticalToggle;
     public Slider assistDelaySlider;
-    public Toggle delayJitterToggle;
+
+    [Tooltip("延遲抖動範圍 Slider (±N ms)")]
+    public Slider delayJitterSlider;
 
     [Header("地圖與武器選擇視窗")]
     [Tooltip("按開始後跳出的視窗 (Panel)")]
@@ -164,6 +166,19 @@ public class SettingsSaver : MonoBehaviour
         if (fovSlider != null) s.fov = Mathf.RoundToInt(fovSlider.value);
 
         if (assistDropdown != null) s.assistMode = assistDropdown.value;
+        if (disableHorizontalToggle != null) s.disableHorizontalAssist = disableHorizontalToggle.isOn;
+        if (disableVerticalToggle != null) s.disableVerticalAssist = disableVerticalToggle.isOn;
+
+        // 水平和垂直都取消 = 實際上沒有任何輔助，存成無輔助，避免資料標籤錯誤
+        if (s.disableHorizontalAssist && s.disableVerticalAssist) s.assistMode = 0;
+
+        // 無輔助時，輔助相關的設定一律存預設值
+        if (s.assistMode == 0)
+        {
+            s.disableHorizontalAssist = false;
+            s.disableVerticalAssist = false;
+        }
+
         if (assistStrengthSlider != null && s.assistMode != 0)
         {
             s.assistStrength = Mathf.RoundToInt(assistStrengthSlider.value);
@@ -171,10 +186,8 @@ public class SettingsSaver : MonoBehaviour
         if (assistDelaySlider != null && s.assistMode != 0)
         {
             s.assistDelayMs = Mathf.RoundToInt(assistDelaySlider.value);
-            if (delayJitterToggle != null) s.assistDelayJitter = delayJitterToggle.isOn;
+            if (delayJitterSlider != null) s.assistDelayJitterMs = Mathf.RoundToInt(delayJitterSlider.value);
         }
-        if (disableHorizontalToggle != null) s.disableHorizontalAssist = disableHorizontalToggle.isOn;
-        if (disableVerticalToggle != null) s.disableVerticalAssist = disableVerticalToggle.isOn;
 
         s.map = PickName(mapSceneNames, mapDropdown);
         s.weapon = PickName(weaponNames, weaponDropdown);

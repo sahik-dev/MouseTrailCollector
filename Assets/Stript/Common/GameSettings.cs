@@ -13,13 +13,13 @@ public class GameSettings
     public float sensitivity = 1.0f;
     public int fov = 90;
 
-    // 輔助設定 (0 = 無輔助, 1 = 平滑跟槍, 2 = 動態靈敏度)
+    // 輔助設定 (0 = 無輔助, 1 = 平滑跟槍)
     public int assistMode = 0;
     public int assistStrength = 0; // 1~100 (%)，無輔助時為 0
     public bool disableHorizontalAssist = false;
     public bool disableVerticalAssist = false;
     public int assistDelayMs = 0;          // 模擬視覺模型的辨識延遲，無輔助時為 0
-    public bool assistDelayJitter = false; // 延遲是否加上 ±5ms 隨機抖動
+    public int assistDelayJitterMs = 0;    // 延遲抖動範圍 : 每次取樣的延遲在 ±N ms 內隨機 (模擬推論時間不穩)，無輔助時為 0
 
     // 本局選擇 (存名稱而不是索引，選項順序改了也不會對錯資料)
     public string map = "";    // 場景名稱，例如 "Forest"

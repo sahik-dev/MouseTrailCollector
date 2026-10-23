@@ -15,6 +15,9 @@ GameObject:
   - component: {fileID: 7732910103433979680}
   - component: {fileID: 8991334584705542177}
   - component: {fileID: 5167277304618478501}
+  - component: {fileID: 3127315678899527277}
+  - component: {fileID: 1975131088334436892}
+  - component: {fileID: 132788102679742450}
   m_Layer: 0
   m_Name: PlayerRig
   m_TagString: Player
@@ -128,8 +131,8 @@ MonoBehaviour:
   autoFindMainCamera: 1
   mainCameraRefreshInterval: 0.25
   lockCursorOnStart: 1
-  _enableDebugTools: 1
-  _showDebugOverlay: 1
+  _enableDebugTools: 0
+  _showDebugOverlay: 0
   _drawGizmosWhenNotSelected: 0
   _drawGroundProbeGizmos: 1
   _drawStepUpGizmos: 1
@@ -205,7 +208,7 @@ MonoBehaviour:
   <SlideForce>k__BackingField: 15
   <AlignToSlopeNormal>k__BackingField: 0
   <Alignment>k__BackingField: 5
-  <AllowDash>k__BackingField: 1
+  <AllowDash>k__BackingField: 0
   <DashDuration>k__BackingField: 0.2
   <DashLength>k__BackingField: 5
   <DashCooldownDuration>k__BackingField: 3
@@ -289,6 +292,59 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06b88da6823af764aad14492a31438c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ApexMovementRules
+--- !u!114 &3127315678899527277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 140497572222575882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ab130dbf846dca43aef48810a10ac26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPerceptor
+  spawner: {fileID: 2456019327671544227, guid: 6d76c80f3535fb545a3f4b8db97bd468, type: 3}
+  viewCamera: {fileID: 7876713027733882114}
+  playerRoot: {fileID: 8881686795909946582}
+  maxOccludedRatio: 0.25
+  showDebug: 0
+--- !u!114 &1975131088334436892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 140497572222575882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 933227a32aaccbb479622ad6814d2780, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AimAssist
+  perceptor: {fileID: 3127315678899527277}
+  playerLook: {fileID: 879551139689297706}
+  minFov: 5
+  maxFov: 30
+  trackSpeed: {x: 2, y: 30}
+--- !u!114 &132788102679742450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 140497572222575882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78cc55a9d725ad64eb4bd5c563014985, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoundRecorder
+  spawner: {fileID: 2456019327671544227, guid: 6d76c80f3535fb545a3f4b8db97bd468, type: 3}
+  playerLook: {fileID: 879551139689297706}
+  playerController: {fileID: 7732910103433979680}
+  loadout: {fileID: 990141894754788346}
+  perceptor: {fileID: 3127315678899527277}
+  aimAssist: {fileID: 1975131088334436892}
+  recordInTestMode: 0
 --- !u!1 &244959823006588462
 GameObject:
   m_ObjectHideFlags: 0
@@ -908,7 +964,7 @@ GameObject:
   - component: {fileID: 5654123751848343431}
   - component: {fileID: 6752411095334987607}
   m_Layer: 0
-  m_Name: confim
+  m_Name: Confim
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1382,7 +1438,6 @@ MonoBehaviour:
   eyeOffsetFromTop: 0.1
   eyeHeightSpeed: 12
   maxPitch: 89
-  sensitivityScale: 1
 --- !u!1 &4174532824960461390
 GameObject:
   m_ObjectHideFlags: 0
@@ -1702,7 +1757,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5044125632676043819}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7476136b8e96ce244a2d91081104938c, type: 3}
   m_Name: 
@@ -1938,8 +1993,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 32
+  m_fontSizeBase: 32
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2582,7 +2637,7 @@ RectTransform:
   m_GameObject: {fileID: 9028923268641060125}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7358516096103775149}
@@ -2725,8 +2780,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 32
+  m_fontSizeBase: 32
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -3141,6 +3196,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1948975875556684, guid: 95354847711d363408aebd57a0dc92ae, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2935208254808148485}
+    - targetCorrespondingSourceObject: {fileID: 1948975875556684, guid: 95354847711d363408aebd57a0dc92ae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4125080520285369857}
   m_SourcePrefab: {fileID: 100100000, guid: 95354847711d363408aebd57a0dc92ae, type: 3}
 --- !u!1 &7046281255111100262 stripped
 GameObject:
@@ -3214,6 +3272,22 @@ MonoBehaviour:
   spawner: {fileID: 0}
   panel: {fileID: 6626850553925959338}
   fill: {fileID: 121145683390607658}
+--- !u!114 &4125080520285369857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7046281255111100262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b543f6432600754399dfc02c04847b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
+  pausePanel: {fileID: 9028923268641060125}
+  resumeButton: {fileID: 2859380082936736471}
+  menuButton: {fileID: 6752411095334987607}
+  startSceneName: StartUI
 --- !u!4 &7052382469752439254 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4679105028047868, guid: 95354847711d363408aebd57a0dc92ae, type: 3}
