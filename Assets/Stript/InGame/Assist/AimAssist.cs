@@ -42,7 +42,7 @@ public class AimAssist : MonoBehaviour
         noVertical = s.disableVerticalAssist;
         degreesPerCount = 0.022f * Mathf.Max(0.01f, s.sensitivity); // 跟 PlayerLook 相同的換算
 
-        FovRadius = Mathf.Lerp(minFov, maxFov, strength);
+        FovRadius = mode == 1 ? Mathf.Lerp(minFov, maxFov, strength) : 0f; // 無輔助時記 0
     }
 
     void Update()

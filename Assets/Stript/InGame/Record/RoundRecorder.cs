@@ -78,7 +78,7 @@ public class RoundRecorder : MonoBehaviour
         {
             bot = bot,
             config = RoundConfig.Create(index),
-            mouse = new CsvWriter(Path.Combine(folder, $"mouse_{index}.csv"), "t,dx,dy,left"),
+            mouse = new CsvWriter(Path.Combine(folder, $"mouse_{index}.csv"), "t,dx,dy,left,frame"),
             frames = new CsvWriter(Path.Combine(folder, $"frames_{index}.csv"), FrameHeader),
             events = new CsvWriter(Path.Combine(folder, $"events_{index}.csv"), "t,type,weapon,part,damage,bot_hp,ammo"),
         };
@@ -242,11 +242,13 @@ public class RoundRecorder : MonoBehaviour
 
     // 這一幀 Raw Input 收到的每一筆原始回報 (時間是各自到達的時間，不是幀時間)
     // 跟 PlayerLook 用的是同一份，所以加總會等於 frames 的 mouse_dx / mouse_dy
+    // frame : 套用這一筆的是 frames_N.csv 的第幾列 (從 0 開始)，用時間比對會差一點，因為回報是在幀開頭才一次取出
     void WriteMouseEvents()
     {
+        int frame = round.frames.Rows;
         foreach (RawMouseInput.Event e in RawMouseInput.FrameEvents)
         {
-            round.mouse.Add(e.t).Add(e.dx).Add(e.dy).Add(e.left).EndRow();
+            round.mouse.Add(e.t).Add(e.dx).Add(e.dy).Add(e.left).Add(frame).EndRow();
         }
     }
 

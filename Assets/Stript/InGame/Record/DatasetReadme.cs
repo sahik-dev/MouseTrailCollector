@@ -38,7 +38,8 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 | 位置 / 速度 | 公尺、公尺/秒，Unity 世界座標（Y 軸朝上） |
 | 螢幕座標 | 像素，相對畫面中心，往右、往上為正 |
 | 布林值 | 0 / 1 |
-| 小數點 | `.`（不受系統語言影響） |
+| 小數點 | `.`（不受系統語言影響），時間記到小數點後 6 位（1 微秒） |
+| 檔案格式 | UTF-8（無 BOM）、逗號分隔，第一列是欄位名稱 |
 
 **靈敏度換算**：視角角度 = 滑鼠位移 × 0.022 × 靈敏度（跟 Apex Legends / Source 引擎相同），靈敏度記錄在 config。
 
@@ -46,9 +47,9 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 
 | 資料 | 時間精度 | 說明 |
 |---|---|---|
-| `mouse_N.csv` | 每一筆回報各自的到達時間（約數十微秒） | 用 Windows Raw Input 在獨立的高優先權執行緒接收，收到當下就蓋時間戳，不等遊戲的幀。系統很忙時（例如載入場景），這條執行緒偶爾會晚一點醒來，幾筆回報會拿到幾乎相同的時間（間隔 < 0.01ms）。實測約佔 0–2%，多數集中在回合剛開始的時候，分析時可以把這種連續的同時間戳視為一小段誤差 |
+| `mouse_N.csv` | 每一筆回報各自的到達時間 | 用 Windows Raw Input 在獨立的高優先權執行緒接收，收到當下就蓋時間戳，不等遊戲的幀。系統很忙時（例如載入場景），這條執行緒偶爾會晚一點醒來，幾筆回報會拿到幾乎相同的時間（間隔 < 0.01ms）。開發時用 2000Hz 滑鼠實測約佔 0–2%，多數集中在回合剛開始，分析時可以把這種連續的同時間戳視為一小段誤差 |
 | `frames_N.csv` | 幀 | 遊戲每一幀的狀態 |
-| `events_N.csv` | 幀 | 開槍、命中等都是遊戲邏輯在幀上產生的 |
+| `events_N.csv` | 幀 | 開槍、命中等都是遊戲邏輯在幀上產生的；`pause` 例外，記的是真正開始暫停的時間 |
 
 ## `mouse_N.csv`：原始滑鼠事件
 
@@ -59,10 +60,12 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 | `t` | 這一筆回報到達的時間 |
 | `dx` | 水平位移（往右為正） |
 | `dy` | 垂直位移（往上為正） |
-| `left` | 左鍵是否按著 |
+| `left` | 這一筆之後左鍵是否按著 |
+| `frame` | 套用這一筆的是 `frames_N.csv` 的第幾列（從 0 開始） |
 
 - 遊戲的視角也是讀這份資料，所以**遊戲實際用到的玩家輸入，就是這裡記錄的輸入**。
 - 只記錄滑鼠真正送出的回報，沒有移動就沒有資料列。
+- 回報是在每一幀開頭一次取出的，要知道某一筆屬於哪一幀，請用 `frame` 欄位，不要拿 `t` 跟 frames 的 `t` 比大小（落在幀交界附近的回報會被分錯）。
 
 ## `frames_N.csv`：每一幀的狀態
 
@@ -75,7 +78,7 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 | 視角 | `yaw`、`pitch` | 滑鼠＋輔助累積的角度，不含後座力 |
 | | `recoil_x`、`recoil_y` | 後座力造成的視角偏移，停火後會自動回正 |
 | | `view_yaw`、`view_pitch` | 畫面實際的視角 = 前兩組相加 |
-| 輸入 | `mouse_dx`、`mouse_dy` | 這一幀套用的所有滑鼠回報總和（= `mouse_N.csv` 中這一幀內的 `dx`、`dy` 加總） |
+| 輸入 | `mouse_dx`、`mouse_dy` | 這一幀套用的所有滑鼠回報總和（= `mouse_N.csv` 中 `frame` 等於這一列的 `dx`、`dy` 加總） |
 | | `assist_dx`、`assist_dy` | 平滑跟槍這一幀加上的量（滑鼠單位），每一幀套用一次 |
 | 玩家 | `px`、`py`、`pz` | 位置 |
 | | `vx`、`vy`、`vz` | 速度 |
@@ -92,7 +95,7 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 | | `out_age_ms` | 這份結果是多久以前擷取的（毫秒），也就是外掛手上的資訊有多舊 |
 | | `out_delay_ms` | 這份結果實際的延遲（已包含抖動） |
 | 輔助 | `assist_engaged` | 這一幀輔助有沒有作用 |
-| | `assist_fov` | 輔助作用範圍半徑（度） |
+| | `assist_fov` | 輔助作用範圍半徑（度），無輔助時為 0 |
 | 武器 | `ammo` | 彈匣剩餘 |
 | | `reloading` | 是否換彈中 |
 
@@ -134,7 +137,7 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 | `screenWidth`、`screenHeight`、`refreshRate` | 解析度與螢幕刷新率 |
 | `roundIndex` | 回合編號（同一次執行中由 0 往上加） |
 | `startTimeLocal` | 回合開始的實際時間（ISO 8601） |
-| `startTime`、`endTime`、`duration`、`pausedSeconds` | 開始與結束時間（同 CSV 的時間軸）、時長、暫停總秒數 |
+| `startTime`、`endTime`、`duration`、`pausedSeconds` | 開始與結束時間（同 CSV 的時間軸）、時長（包含暫停）、暫停總秒數。實際遊玩時間 = `duration` − `pausedSeconds` |
 | `shots`、`hits`、`mouseEvents`、`frames` | 開槍數、命中數、滑鼠事件數、幀數 |
 | `recoilSeed` | 後座力隨機部分的種子 |
 | `cameraVerticalFov`、`fixedDeltaTime` | 相機實際的垂直 FOV、物理更新間隔 |
@@ -164,7 +167,7 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 
 - **後座力與玩家輸入是分開的**：`mouse_*` 只有手的動作。玩家往下拉，可能是在壓槍，也可能是在追蹤目標，要對照 `recoil_*` 來判斷。
 - **輔助後的軌跡** = 玩家輸入 ＋ `assist_*`（平滑跟槍）。
-- **玩家輸入與輔助的頻率不同**：`mouse_N.csv` 是原始回報（不等間隔），`assist_*` 是每幀一次。要比較兩者時，可以把滑鼠回報依 `t` 歸到所屬的幀（加總後就是 `mouse_dx`、`mouse_dy`）。
+- **玩家輸入與輔助的頻率不同**：`mouse_N.csv` 是原始回報（不等間隔），`assist_*` 是每幀一次。要比較兩者時，用 `frame` 欄位把滑鼠回報歸到所屬的幀（加總後就是 `mouse_dx`、`mouse_dy`）。
 - **相對於視角的移動**：用 `yaw` 把 `vx`、`vz` 轉到視角座標，就能得到玩家往準心左右、前後移動的速度。
 - 每一回合的開頭通常包含「找敵人」的轉身，可以用 `truth_detected` 或螢幕座標，把「找人」和「追蹤瞄準」兩段切開。
 - 移動方式接近 Apex Legends：按住 W 自動衝刺、可以滑鏟、空中可以轉向。
