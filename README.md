@@ -30,7 +30,7 @@
 | 軌跡記錄器、暫停選單、關遊戲時自動打包到桌面 | 完成 |
 | 正式地圖：沙漠 | 完成 |
 | 正式地圖：地下室 | 大致完成 |
-| 正式地圖：森林 | 未開始 |
+| 正式地圖：森林 | 大致完成 |
 | 打包版（exe）實測、發布前整理 | 未開始 |
 
 ---
@@ -73,7 +73,7 @@
 | 測試場景 | 40m × 40m，地板＋邊界牆＋方塊障礙物 | 從 StartUI 按「測試」進入，不記錄資料 |
 | 沙漠 | 約 20m × 30m | 可遊玩 |
 | 地下室 | 約 24m × 24m，中央有隔間牆，掩體多 | 大致完成 |
-| 森林 | — | 未開始 |
+| 森林 | 約 50m × 50m，樹木、岩石、草叢作為掩體 | 大致完成 |
 
 ### 設定說明
 
@@ -152,7 +152,8 @@ Assets/
 │  ├─ StartUI.unity              開始畫面
 │  ├─ Test.unity                 測試場景 (40m × 40m 箱庭)
 │  ├─ Desert.unity               沙漠地圖
-│  └─ Basement.unity             地下室地圖
+│  ├─ Basement.unity             地下室地圖
+│  └─ Forest.unity               森林地圖
 ├─ Prefabs/
 │  ├─ PlayerRig.prefab           玩家 (視角、四把槍、HUD)，所有地圖共用
 │  ├─ Bot.prefab                 敵人機器人
@@ -231,7 +232,7 @@ StartUI 按下開始或測試後，設定會存到：
 - Lite Rifle Pack（敵人模型與動畫）
 - Low Poly FPS Lite（沙漠地圖）
 - Low Poly Dungeons Lite、Low Poly Medieval Props Lite（地下室地圖）
-- Simple Nature Pack
+- Simple Nature Pack（森林地圖）
 - Lite FPS Counter（OmniSAR Technologies）
 - Prototype Textures
 
