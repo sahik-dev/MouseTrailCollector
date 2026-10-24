@@ -304,7 +304,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ab130dbf846dca43aef48810a10ac26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPerceptor
-  spawner: {fileID: 2456019327671544227, guid: 6d76c80f3535fb545a3f4b8db97bd468, type: 3}
+  spawner: {fileID: 0}
   viewCamera: {fileID: 7876713027733882114}
   playerRoot: {fileID: 8881686795909946582}
   maxOccludedRatio: 0.25
@@ -338,7 +338,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78cc55a9d725ad64eb4bd5c563014985, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoundRecorder
-  spawner: {fileID: 2456019327671544227, guid: 6d76c80f3535fb545a3f4b8db97bd468, type: 3}
+  spawner: {fileID: 0}
   playerLook: {fileID: 879551139689297706}
   playerController: {fileID: 7732910103433979680}
   loadout: {fileID: 990141894754788346}

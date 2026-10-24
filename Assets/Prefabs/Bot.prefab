@@ -104,8 +104,8 @@ MonoBehaviour:
   autoFindMainCamera: 0
   mainCameraRefreshInterval: 0.25
   lockCursorOnStart: 0
-  _enableDebugTools: 1
-  _showDebugOverlay: 1
+  _enableDebugTools: 0
+  _showDebugOverlay: 0
   _drawGizmosWhenNotSelected: 0
   _drawGroundProbeGizmos: 1
   _drawStepUpGizmos: 1

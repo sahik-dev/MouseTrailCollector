@@ -46,8 +46,8 @@ public class RoundRecorder : MonoBehaviour
         active = !settings.isTest || recordInTestMode;
         if (!active) return;
 
-        // prefab 存不住場景物件的參照 : 沒拖的話自動找場景裡的 BotSpawner (新地圖不用再手動接)
-        if (spawner == null) spawner = FindAnyObjectByType<BotSpawner>();
+        // 沒拖、或拖到 prefab 檔案本身 : 自動找場景裡的 BotSpawner (新地圖不用再手動接)
+        spawner = BotSpawner.FindInScene(spawner);
         if (spawner != null) spawner.BotSpawned += StartRound;
         if (playerController != null) playerController.StanceChanged += OnStanceChanged;
 
