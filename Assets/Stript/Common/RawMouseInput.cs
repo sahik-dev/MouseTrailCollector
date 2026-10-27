@@ -177,7 +177,8 @@ public static class RawMouseInput
         return RegisterRawInputDevices(rid, 1, (uint)Marshal.SizeOf<RAWINPUTDEVICE>());
     }
 
-    static void Stop()
+    // 一般只在關遊戲時呼叫；InputCompareProbe 會暫時停掉，讓 Unity Input System 拿回滑鼠做對照
+    public static void Stop()
     {
         Application.quitting -= Stop;
         if (!IsRunning) return;

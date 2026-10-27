@@ -1127,6 +1127,7 @@ GameObject:
   - component: {fileID: 343785181}
   - component: {fileID: 343785180}
   - component: {fileID: 343785179}
+  - component: {fileID: 343785182}
   m_Layer: 0
   m_Name: EventSystem
   m_TagString: Untagged
@@ -1195,6 +1196,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &343785182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 343785178}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8295b3ab5b13e99469d2aa0dda56b5f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputCompareProbe
+  keepSeconds: 10
 --- !u!1 &407272023
 GameObject:
   m_ObjectHideFlags: 0
