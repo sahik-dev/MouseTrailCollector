@@ -323,8 +323,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AimAssist
   perceptor: {fileID: 3127315678899527277}
   playerLook: {fileID: 879551139689297706}
-  minFov: 5
-  maxFov: 30
+  minFov: 15
+  maxFov: 15
   trackSpeed: {x: 2, y: 30}
 --- !u!114 &132788102679742450
 MonoBehaviour:
