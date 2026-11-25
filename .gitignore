@@ -19,3 +19,6 @@ ExportedObj/
 *Mouse trail collector.sln
 *MouseTrailCollector.slnx
 *.vsconfig
+*.unitypackage.meta
+/Assets/BuildInfo/
+/Assets/BuildInfo.meta

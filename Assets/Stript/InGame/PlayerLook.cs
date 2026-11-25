@@ -44,6 +44,12 @@ public class PlayerLook : MonoBehaviour
         pendingAssistDelta += delta;
     }
 
+    // 新回合開始時清掉上一回合還沒套用的輔助量
+    public void ClearAssistDelta()
+    {
+        pendingAssistDelta = Vector2.zero;
+    }
+
     // ===== 後座力 =====
     // 後座力是疊在滑鼠視角上的一層獨立偏移 (度)，不會改到 yaw / pitch，停火後自己回正
     // x = 往右，y = 往上 ; 記錄器之後可以把它和滑鼠輸入分開存
@@ -73,7 +79,7 @@ public class PlayerLook : MonoBehaviour
     void Start()
     {
         GameSettings settings = GameSettings.Load();
-        sensitivity = settings.sensitivity;
+        sensitivity = (float)settings.sensitivity;
         fovSetting = settings.fov;
 
         yaw = transform.eulerAngles.y;

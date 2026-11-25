@@ -16,6 +16,9 @@ public static class SessionStorage
     private static string startStamp;
     private static int nextRoundIndex;
 
+    // 這次執行的開始時間 (資料夾與 zip 的名稱，也是 config 的 sessionId)
+    public static string StartStamp => startStamp;
+
     // 這次執行已存的回合數 (給 StartUI 顯示，方便貢獻者平衡無輔助 / 有輔助)
     public static int NoAssistRounds { get; private set; }
     public static int AssistRounds { get; private set; }

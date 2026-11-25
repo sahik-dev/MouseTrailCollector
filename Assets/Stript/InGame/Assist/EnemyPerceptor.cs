@@ -43,6 +43,7 @@ public class EnemyPerceptor : MonoBehaviour
     private float nextSampleTime;
     private int baseDelayMs;
     private int jitterMs;
+    private System.Random jitterRandom = new System.Random(); // 延遲抖動專用，跟機器人的亂數分開
     private readonly Queue<Detection> pending = new Queue<Detection>();
     // 各部位佔整個人的比例 (大約是人的外形面積)，取樣點的權重照這個分配
     // 不加權的話，腿有 4 個命中框、佔了大部分取樣點，地上一點小起伏就會讓整個人判定成被擋住
@@ -61,12 +62,22 @@ public class EnemyPerceptor : MonoBehaviour
         // 沒拖、或拖到 prefab 檔案本身 : 自動找場景裡的 BotSpawner (新地圖不用再手動接)
         spawner = BotSpawner.FindInScene(spawner);
 
+        // 延遲與抖動由 Apply() 每回合套上，不在這裡讀
         GameSettings settings = GameSettings.Load();
-        baseDelayMs = settings.assistDelayMs;
-        jitterMs = settings.assistDelayJitterMs;
-
         int refreshRate = settings.refreshRate > 0 ? settings.refreshRate : 60;
         sampleInterval = 1f / refreshRate;
+    }
+
+    // 套用這一回合的延遲條件，並清掉上一回合的辨識結果 (BotSpawner 在通知記錄器之前呼叫)
+    public void Apply(SessionPlan.RoundCondition c)
+    {
+        baseDelayMs = c.assistDelayMs;
+        jitterMs = c.assistDelayJitterMs;
+        jitterRandom = new System.Random(c.roundSeed ^ 0x5bd1e995); // 跟後座力 (直接用 roundSeed) 錯開，不要變成同一串亂數
+        pending.Clear();
+        Output = default;
+        DelayMs = 0f;
+        nextSampleTime = 0f;
     }
 
     void LateUpdate()
@@ -80,7 +91,7 @@ public class EnemyPerceptor : MonoBehaviour
 
             // 抖動 : 每次取樣的延遲在 ±jitterMs 內隨機 (模擬視覺模型推論時間不穩) ; 不會小於 0
             Detection sample = Truth;
-            sample.delay = Mathf.Max(0f, baseDelayMs + Random.Range(-jitterMs, (float)jitterMs)) / 1000f;
+            sample.delay = Mathf.Max(0f, baseDelayMs + ((float)jitterRandom.NextDouble() * 2f - 1f) * jitterMs) / 1000f;
             pending.Enqueue(sample);
         }
 

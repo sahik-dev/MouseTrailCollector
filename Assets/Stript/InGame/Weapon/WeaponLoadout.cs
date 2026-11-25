@@ -41,6 +41,16 @@ public class WeaponLoadout : MonoBehaviour
         else if (Keyboard.current.digit4Key.wasPressedThisFrame) Equip(3);
     }
 
+    // 每回合開始時由 BotSpawner 呼叫 : 所有槍都重設後座力種子 (不看 Current，因為第一回合時可能還沒 Equip)
+    public void SetRecoilSeed(int seed)
+    {
+        if (weapons == null) return;
+        foreach (HitscanWeapon w in weapons)
+        {
+            if (w != null) w.ResetRecoilSeed(seed);
+        }
+    }
+
     void Equip(int index)
     {
         if (index < 0 || index >= weapons.Length || weapons[index] == null) return;

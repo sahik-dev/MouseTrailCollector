@@ -50,6 +50,13 @@ public class HitscanWeapon : MonoBehaviour
         recoilRandom = new System.Random(RecoilSeed);
     }
 
+    // 每回合開始時重設 (種子 = 這一回合的 roundSeed，記在 config)
+    public void ResetRecoilSeed(int seed)
+    {
+        RecoilSeed = seed;
+        recoilRandom = new System.Random(seed);
+    }
+
     void OnDisable()
     {
         // 切槍時取消換彈，模型回到原位

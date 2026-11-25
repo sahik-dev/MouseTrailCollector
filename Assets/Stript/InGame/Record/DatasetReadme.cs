@@ -18,6 +18,7 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 ├─ events_0.csv       第 0 回合的離散事件
 ├─ config_1.json      第 1 回合的設定與摘要
 ├─ mouse_1...         第 1 回合...
+├─ plan.csv           這次執行的完整排程 (只有自動配置才有)
 └─ recovered/         (只有上次沒正常關閉遊戲時才有)
    └─ <yyyyMMdd_HHmmss>/   上次沒打包的那次執行，裡面的結構跟外層一樣
 ```
@@ -92,10 +93,10 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 | | `truth_screen_x`、`truth_screen_y` | 敵人胸口的螢幕座標 |
 | 外掛拿到的結果 | `out_detected` | 經過取樣與延遲後，外掛手上的結果有沒有偵測到 |
 | | `out_err_x`、`out_err_y` | 外掛手上的角度誤差（是擷取當時的舊畫面） |
-| | `out_age_ms` | 這份結果是多久以前擷取的（毫秒），也就是外掛手上的資訊有多舊 |
+| | `out_age_ms` | 這份結果是多久以前擷取的（毫秒），也就是外掛手上的資訊有多舊。v1.1.0 起每回合開始時會清空外掛的結果，第一份結果到達之前（約 1–3 幀）`out_detected` 為 0，這時的 `out_age_ms` 沒有意義 |
 | | `out_delay_ms` | 這份結果實際的延遲（已包含抖動） |
 | 輔助 | `assist_engaged` | 這一幀輔助有沒有作用 |
-| | `assist_fov` | 輔助作用範圍半徑（度），無輔助時為 0。v1.0.1 起固定為 15°（第一階段資料就是 15°）；v1.0.0 隨強度在 5°–30° 之間變化。每幀都有記錄，分析時請以這個欄位為準 |
+| | `assist_fov` | 輔助作用範圍半徑（度），無輔助時為 0。v1.1.0 起固定為 15°。更早的版本**不能用 `appVersion` 判斷**（見「版本與資料階段」），每幀都有記錄，分析時請以這個欄位為準 |
 | 武器 | `ammo` | 彈匣剩餘 |
 | | `reloading` | 是否換彈中 |
 
@@ -128,10 +129,10 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 | 欄位 | 說明 |
 |---|---|
 | `contributorID` | 貢獻者 ID，匿名時為 `Anonymous` |
-| `sensitivity`、`fov` | 靈敏度、FOV（以 4:3 畫面為基準的水平 FOV，跟 Apex 相同） |
+| `sensitivity`、`fov` | 靈敏度、FOV（以 4:3 畫面為基準的水平 FOV，跟 Apex 相同）。v1.1.0 之前靈敏度是單精度，1.4 會存成 1.399999976158142 |
 | `assistMode` | 0 = 無輔助、1 = 平滑跟槍（線性比例控制，公式見下方「平滑跟槍的修正量」） |
-| `assistStrength` | 輔助強度 1–100（無輔助時為 0） |
-| `assistDelayMs`、`assistDelayJitterMs` | 模擬辨識延遲（ms）、延遲抖動範圍：每次取樣的延遲在 ±N ms 內均勻隨機（0 = 不抖動；延遲不會小於 0） |
+| `assistStrength` | 輔助強度 1–100（無輔助時為 0）。`assistMode`、`assistStrength` 和下面的延遲都是這一回合實際套用的值 |
+| `assistDelayMs`、`assistDelayJitterMs` | 模擬辨識延遲（ms）、延遲抖動範圍：每次取樣的延遲在 ±N ms 內均勻隨機（0 = 不抖動；延遲不會小於 0）。自動配置的無輔助回合也是 15 ± 5，讓 `out_*` 的定義一致；其他無輔助回合為 0 |
 | `disableHorizontalAssist`、`disableVerticalAssist` | 是否停用水平 / 垂直方向的輔助。兩個都勾等於沒有輔助，會存成 `assistMode = 0`，所以不會同時為 true；無輔助時兩者一律為 false |
 | `map`、`weapon` | 地圖、武器 |
 | `screenWidth`、`screenHeight`、`refreshRate` | 解析度與螢幕刷新率 |
@@ -139,21 +140,52 @@ MouseTrail_<ID>_<yyyyMMdd_HHmmss>.zip
 | `startTimeLocal` | 回合開始的實際時間（ISO 8601） |
 | `startTime`、`endTime`、`duration`、`pausedSeconds` | 開始與結束時間（同 CSV 的時間軸）、時長（包含暫停）、暫停總秒數。實際遊玩時間 = `duration` − `pausedSeconds` |
 | `shots`、`hits`、`mouseEvents`、`frames` | 開槍數、命中數、滑鼠事件數、幀數 |
-| `recoilSeed` | 後座力隨機部分的種子 |
+| `recoilSeed` | 後座力隨機部分的種子。v1.1.0 起每回合一個（等於 `roundSeed`）；之前是每次載入場景一個，同一次載入的回合共用 |
 | `cameraVerticalFov`、`fixedDeltaTime` | 相機實際的垂直 FOV、物理更新間隔 |
 | `appVersion`、`unityVersion` | 程式與 Unity 版本。各階段資料使用的版本見下方「版本與資料階段」 |
 | `savedTime`、`isTest` | StartUI 存檔的時間、是否為測試模式（資料集中一律為 false） |
 
-## 版本與資料階段
+v1.1.0 新增：
 
-資料分三個階段收集，各階段使用的程式版本不同，差異如下。`config_N.json` 的 `appVersion` 可以用來判斷。
+| 欄位 | 說明 |
+|---|---|
+| `autoPlan` | 是否為自動配置（正式錄製）。false = 自由模式，條件由玩家自己選 |
+| `protocolVersion` | 錄製協定版本 |
+| `buildId` | 出包時的 git commit 短碼，用來分辨同版號的不同 build。`-dirty` 表示出包時有未提交的改動，`editor` 表示在編輯器裡錄的 |
+| `sessionId` | 這次執行的代號（跟 zip 檔名的時間相同） |
+| `planSeed` | 這次執行的排程種子 |
+| `planIndex` | 排程中的第幾項：熱身 0–4，正式 5–84。自由模式為 -1 |
+| `blockIndex`、`orderInBlock` | 區塊 0–7、區塊內第幾回合 0–9。熱身與自由模式為 -1 |
+| `isWarmup` | 熱身回合，分析時請排除 |
+| `assistFovDeg` | 作用範圍半徑（度），無輔助時為 0 |
+| `roundSeed` | 這一回合的亂數種子：後座力、生成點、機器人動作、延遲抖動都由它開始。機器人動作與抖動的取用次數隨幀而變，所以只能近似重現 |
+| `targetFps`、`vSyncCount` | 實際生效的幀率設定，`targetFps` 為 -1 表示不限制 |
+
+## 版本與資料階段
 
 | 階段 | 版本 | 說明 |
 |---|---|---|
-| 第一階段（data_1） | v1.0.1 | 開發者自行錄製，用於驗證流程與初步分析。共 150 回合（無輔助 100、平滑跟槍 20 / 40 / 60 / 80 / 100% 各 10），武器 Uzi，地圖以地下室為主，500Hz 滑鼠，辨識延遲 15ms ± 5ms，作用範圍固定 15° |
-| 第二、三階段（data_2、data_3） | v1.0.2 起 | 熟識受試者與公開招募。作用範圍同樣固定 15° |
+| 第一階段（data_1） | `appVersion` 皆為 1.0.1 | 兩位玩家，**每人** 150 回合（無輔助 100、有輔助 50），125Hz 滑鼠，60Hz 螢幕，辨識延遲 15ms ± 5ms。先錄完有輔助（強度 20 → 100），再錄無輔助 |
+| 第二階段起 | v1.1.0 | 自動配置，見下方「v1.1.0 錄製協定」 |
 
-作用範圍從 v1.0.1 起固定為 15°，使輔助強度成為唯一控制修正行為的變數。最早發佈的 v1.0.0 作用範圍會隨強度在 5°–30° 之間變化，若有這個版本的資料，請以 frames 的 `assist_fov` 為準。
+第一階段兩位玩家的差異：
+
+| | 武器 | 地圖 | 靈敏度 | 作用範圍 |
+|---|---|---|---|---|
+| 玩家 1 | Uzi | 地下室 | 1.2 | 固定 15° |
+| 玩家 2 | AK74 | 森林 | 7.0 | 隨強度 20 / 40 / 60 / 80 / 100 為 10 / 15 / 20 / 25 / 30° |
+
+兩人的 `appVersion` 都是 1.0.1，作用範圍卻不同：版號改成 1.0.1 時作用範圍仍是 5°–30°，之後才改成固定 15°，而版號沒有再更新。所以 v1.1.0 之前的資料請以 frames 的 `assist_fov` 為準；v1.1.0 起用 `buildId` 分辨 build。
+
+### v1.1.0 錄製協定
+
+勾選 StartUI 的「自動配置」就會照這個協定錄製：
+
+- 熱身 5 回合（無輔助，`isWarmup` = true），接著 8 個區塊，每區塊 10 回合，共 85 回合。
+- 每個區塊有無輔助 5 回合、強度 20 / 40 / 60 / 80 / 100 各 1 回合，**區塊內隨機排序**。每次執行的種子都不同，完整順序在 `plan.csv`。
+- 固定的條件：地下室、Uzi、FOV 90、作用範圍 15°、辨識延遲 15ms ± 5ms（有無輔助都一樣）、目標幀率 60。靈敏度由玩家自選。
+- 畫面只顯示總進度，不顯示當下有無輔助與強度（玩家仍可能感覺得到）。
+- 回合存檔成功才進到下一項；中途回主畫面會重做同一項。關閉遊戲後再開是新的 session 與新的種子，不會接續。
 
 ## 模擬視覺模型
 

@@ -5,7 +5,10 @@ using UnityEngine.SceneManagement;
 using TMPro;
 
 // 流程 : 勾同意書 → 按開始 → 跳出地圖/武器選擇視窗 → 按確認 → 存 JSON → 切到選擇的地圖場景
+// 自動配置 : 有勾的話按開始就直接進遊戲，地圖 / 武器 / FOV / 輔助都由 SessionPlan 決定
 // 測試 : 按測試 → 用目前設定存 JSON → 直接進測試場景 (不記錄資料，不需勾同意書)
+// 執行順序 10 : 回填上次的設定要排在 Fov.cs 等腳本的 Start() 之後，不然會被預設值蓋掉
+[DefaultExecutionOrder(10)]
 public class SettingsSaver : MonoBehaviour
 {
     [Header("開始與同意書")]
@@ -14,6 +17,10 @@ public class SettingsSaver : MonoBehaviour
 
     [Tooltip("同意書 Toggle，不勾就不能開始")]
     public Toggle consentToggle;
+
+    [Header("自動配置")]
+    [Tooltip("自動配置 Toggle (正式錄製)，建議在場景裡預設勾選")]
+    public Toggle autoPlanToggle;
 
     [Header("一般設定")]
     public IDManager idManager;
@@ -92,6 +99,24 @@ public class SettingsSaver : MonoBehaviour
         {
             testButton.onClick.AddListener(OnTestClicked);
         }
+
+        RestoreLastSettings();
+    }
+
+    // 回填上次的 ID、靈敏度、FOV (不用每次重打)
+    // 自動配置不從檔案回填 : 舊版的設定檔沒有這一項，會變成沒勾 ; 以場景的預設為準，這次執行用過就維持勾選
+    void RestoreLastSettings()
+    {
+        if (autoPlanToggle != null && SessionPlan.Started) autoPlanToggle.isOn = true;
+        if (!GameSettings.Exists) return;
+
+        GameSettings last = GameSettings.Load();
+        if (idManager != null && idManager.inputField != null && last.contributorID != "Anonymous")
+        {
+            idManager.inputField.text = last.contributorID;
+        }
+        if (sensitivitySlider != null) sensitivitySlider.value = (float)last.sensitivity;
+        if (fovSlider != null) fovSlider.value = last.fov;
     }
 
     // 要勾同意書，而且 Raw Input 正常運作 (沒有它就拿不到每一筆的真實時間，資料不能用) ; 測試不受影響
@@ -109,6 +134,13 @@ public class SettingsSaver : MonoBehaviour
         if (!RawMouseInput.IsRunning)
         {
             Debug.LogWarning($"Raw Input 沒有運作 ({RawMouseInput.Status})，無法開始收集資料");
+            return;
+        }
+
+        // 自動配置 : 地圖和武器都鎖定，不用選
+        if (IsAutoPlan)
+        {
+            SaveAndLoad(CollectSettings());
             return;
         }
 
@@ -131,9 +163,11 @@ public class SettingsSaver : MonoBehaviour
         SaveAndLoad(CollectSettings());
     }
 
+    bool IsAutoPlan => autoPlanToggle != null && autoPlanToggle.isOn;
+
     void OnTestClicked()
     {
-        GameSettings settings = CollectSettings();
+        GameSettings settings = CollectSettings(true);
         settings.map = testSceneName;
         settings.weapon = testWeapon;
         settings.isTest = true;
@@ -150,19 +184,20 @@ public class SettingsSaver : MonoBehaviour
         }
 
         settings.Save();
+        SessionPlan.ApplyFrameRate(settings);
         Debug.Log($"設定已存到 : {GameSettings.FilePath}");
 
         SceneManager.LoadScene(settings.map);
     }
 
-    GameSettings CollectSettings()
+    GameSettings CollectSettings(bool isTest = false)
     {
         GameSettings s = new GameSettings();
 
         if (idManager != null) s.contributorID = idManager.GetFinalContributorID();
 
         // 與 Sensitivity.cs 相同的 0.1 階梯
-        if (sensitivitySlider != null) s.sensitivity = Mathf.Round(sensitivitySlider.value * 10f) / 10f;
+        if (sensitivitySlider != null) s.sensitivity = Math.Round(sensitivitySlider.value * 10.0) / 10.0;
         if (fovSlider != null) s.fov = Mathf.RoundToInt(fovSlider.value);
 
         if (assistDropdown != null) s.assistMode = assistDropdown.value;
@@ -191,6 +226,21 @@ public class SettingsSaver : MonoBehaviour
 
         s.map = PickName(mapSceneNames, mapDropdown);
         s.weapon = PickName(weaponNames, weaponDropdown);
+
+        // 自動配置 : 任務全部鎖定 (測試模式維持自由選擇) ; 輔助條件由排程每回合決定，這裡一律存無輔助
+        if (IsAutoPlan && !isTest)
+        {
+            s.autoPlan = true;
+            s.map = SessionPlan.Map;
+            s.weapon = SessionPlan.Weapon;
+            s.fov = SessionPlan.Fov;
+            s.assistMode = 0;
+            s.assistStrength = 0;
+            s.disableHorizontalAssist = false;
+            s.disableVerticalAssist = false;
+            s.assistDelayMs = 0;
+            s.assistDelayJitterMs = 0;
+        }
 
         s.screenWidth = Screen.width;
         s.screenHeight = Screen.height;

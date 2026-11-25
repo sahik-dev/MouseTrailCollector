@@ -4,14 +4,14 @@
 
 ![StartUI 畫面](png/001.png)
 
-> 目前版本 **v1.0.0**（Windows），正在收集資料中。武器、地圖、各項設定與專案結構的詳細說明請看 **[完整說明（Full_README.md）](Full_README.md)**。
+> 目前版本 **v1.1.0**（Windows），正在收集資料中。武器、地圖、各項設定與專案結構的詳細說明請看 **[完整說明（Full_README.md）](Full_README.md)**。
 
 ## 給貢獻者
 
 1. 下載並解壓縮後執行 `MouseTrailCollector.exe`。若跳出「Windows 已保護您的電腦」，按「**其他資訊 → 仍要執行**」（程式沒有數位簽章，原始碼都在這個 repo）。
-2. 閱讀右側資訊並勾選同意書，調整設定後按「**開始**」，選擇地圖與武器。
-3. 每打倒一隻敵人會自動存一回合。可以隨時按 Esc 回主畫面調整設定，建議無輔助與有輔助的回合數盡量 1 : 1。
-4. 打完後**直接關閉遊戲**，把桌面上的 `MouseTrail_<ID>_<日期時間>.zip` 傳到 Discord 就完成了。
+2. 閱讀右側資訊並勾選同意書，填好 ID 與靈敏度，確認「**自動配置**」有勾選，按「**開始**」直接進入遊戲。
+3. 每打倒一隻敵人會自動存一回合，畫面會顯示進度，全部共 85 回合（預估 13–19 分鐘）。有無輔助由程式隨機安排，請照平常的方式打。請一次打完，關閉遊戲後再開會重新開始。
+4. 畫面顯示完成後**直接關閉遊戲**，把桌面上的 `MouseTrail_<ID>_<日期時間>.zip` 傳到 Discord 就完成了。
 
 | 按鍵 | 動作 |
 |---|---|
@@ -40,6 +40,8 @@
 - 開啟 `Assets/Scenes/StartUI.unity` 按 Play；按「測試」進入測試場景（可用 1 ~ 4 切槍，不記錄資料）。
 - 主要程式在 `Assets/Stript/`：`Common/`（設定、Raw Input）、`StartUI_Interactions/`、`InGame/`（視角、武器 `Weapon/`、機器人 `Bot/`、模擬視覺模型與輔助 `Assist/`、記錄器 `Record/`）。一個功能一支小 MonoBehaviour，註解使用中文。
 - 修改記錄的欄位時，請同步更新 `Docs/Dataset.md` 與 `Record/DatasetReadme.cs`（打包進 zip 的那一份）。
+- 出包前先 commit 所有改動，`Editor/BuildIdWriter.cs` 會把 commit 短碼寫進 config 的 `buildId`（工作區不乾淨會加 `-dirty`）；tag 要打在實際出包的那個 commit。
+- 正式錄製的協定常數都在 `Common/SessionPlan.cs`。
 - 資料位置：`%USERPROFILE%/AppData/LocalLow/Sthkm3/MouseTrailCollector/`。
 - 角色移動使用 MotionCore，其中幾個檔案為了 Apex 手感做了修改，改動處都標有 `[Mouse Trail Collector 修改]`（`IdleState.cs`、`PlayerController.Stance.cs`、`PlayerSlideState.cs`、`Controls.inputactions`），更新 MotionCore 時請補回。
 

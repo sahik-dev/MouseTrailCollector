@@ -77,14 +77,13 @@ public class RoundRecorder : MonoBehaviour
         round = new Round
         {
             bot = bot,
-            config = RoundConfig.Create(index),
+            config = RoundConfig.Create(index, spawner.CurrentCondition), // 條件在生成時已經由 BotSpawner 套用
             mouse = new CsvWriter(Path.Combine(folder, $"mouse_{index}.csv"), "t,dx,dy,left,frame"),
             frames = new CsvWriter(Path.Combine(folder, $"frames_{index}.csv"), FrameHeader),
             events = new CsvWriter(Path.Combine(folder, $"events_{index}.csv"), "t,type,weapon,part,damage,bot_hp,ammo"),
         };
 
         if (perceptor != null && perceptor.viewCamera != null) round.config.cameraVerticalFov = perceptor.viewCamera.fieldOfView;
-        if (loadout != null && loadout.Current != null) round.config.recoilSeed = loadout.Current.RecoilSeed;
 
         bot.Died += OnBotDied;
         WriteEvent("round_start");
@@ -123,6 +122,7 @@ public class RoundRecorder : MonoBehaviour
         File.WriteAllText(Path.Combine(SessionStorage.Folder, $"config_{c.roundIndex}.json"), JsonUtility.ToJson(c, true));
 
         SessionStorage.MarkRoundSaved(c.assistMode);
+        SessionPlan.MarkSaved(c.planIndex); // 存檔成功才前進到下一項
         Debug.Log($"第 {c.roundIndex} 回合已存檔 ({c.duration:F1} 秒，{c.mouseEvents} 筆滑鼠事件，{c.frames} 幀)");
         round = null;
     }
