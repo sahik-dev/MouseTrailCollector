@@ -736,14 +736,6 @@ PrefabInstance:
       propertyPath: spawner
       value: 
       objectReference: {fileID: 409618713}
-    - target: {fileID: 1975131088334436892, guid: f9ebddc774e381740b975be07f15dad6, type: 3}
-      propertyPath: maxFov
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 1975131088334436892, guid: f9ebddc774e381740b975be07f15dad6, type: 3}
-      propertyPath: minFov
-      value: 15
-      objectReference: {fileID: 0}
     - target: {fileID: 2935208254808148485, guid: f9ebddc774e381740b975be07f15dad6, type: 3}
       propertyPath: spawner
       value: 

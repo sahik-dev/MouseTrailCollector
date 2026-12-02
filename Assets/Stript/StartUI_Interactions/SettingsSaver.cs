@@ -27,6 +27,13 @@ public class SettingsSaver : MonoBehaviour
     public Slider sensitivitySlider;
     public Slider fovSlider;
 
+    [Header("滑鼠與畫質 (v1.2.0)")]
+    [Tooltip("滑鼠型號與 DPI 輸入欄 (選填)")]
+    public MouseInfo mouseInfo;
+
+    [Tooltip("低畫質 Toggle : 勾了就切到最低的畫質等級 (只影響畫面)")]
+    public Toggle lowQualityToggle;
+
     [Header("輔助設定")]
     public TMP_Dropdown assistDropdown;
     public Slider assistStrengthSlider;
@@ -103,7 +110,7 @@ public class SettingsSaver : MonoBehaviour
         RestoreLastSettings();
     }
 
-    // 回填上次的 ID、靈敏度、FOV (不用每次重打)
+    // 回填上次的 ID、靈敏度、FOV、滑鼠型號與 DPI、低畫質 (不用每次重打)
     // 自動配置不從檔案回填 : 舊版的設定檔沒有這一項，會變成沒勾 ; 以場景的預設為準，這次執行用過就維持勾選
     void RestoreLastSettings()
     {
@@ -117,6 +124,8 @@ public class SettingsSaver : MonoBehaviour
         }
         if (sensitivitySlider != null) sensitivitySlider.value = (float)last.sensitivity;
         if (fovSlider != null) fovSlider.value = last.fov;
+        if (mouseInfo != null) mouseInfo.Restore(last.mouseModel, last.mouseDpi);
+        if (lowQualityToggle != null) lowQualityToggle.isOn = last.lowQuality;
     }
 
     // 要勾同意書，而且 Raw Input 正常運作 (沒有它就拿不到每一筆的真實時間，資料不能用) ; 測試不受影響
@@ -184,7 +193,7 @@ public class SettingsSaver : MonoBehaviour
         }
 
         settings.Save();
-        SessionPlan.ApplyFrameRate(settings);
+        SessionPlan.ApplyDisplaySettings(settings); // 畫質 → 幀率 (順序不能反)
         Debug.Log($"設定已存到 : {GameSettings.FilePath}");
 
         SceneManager.LoadScene(settings.map);
@@ -199,6 +208,13 @@ public class SettingsSaver : MonoBehaviour
         // 與 Sensitivity.cs 相同的 0.1 階梯
         if (sensitivitySlider != null) s.sensitivity = Math.Round(sensitivitySlider.value * 10.0) / 10.0;
         if (fovSlider != null) s.fov = Mathf.RoundToInt(fovSlider.value);
+
+        if (mouseInfo != null)
+        {
+            s.mouseModel = mouseInfo.GetModel();
+            s.mouseDpi = mouseInfo.GetDpi();
+        }
+        if (lowQualityToggle != null) s.lowQuality = lowQualityToggle.isOn;
 
         if (assistDropdown != null) s.assistMode = assistDropdown.value;
         if (disableHorizontalToggle != null) s.disableHorizontalAssist = disableHorizontalToggle.isOn;

@@ -31,6 +31,7 @@ public class RoundRecorder : MonoBehaviour
         public CsvWriter frames;
         public CsvWriter events;
         public double pauseStart;
+        public double lastFrameTime; // 最後寫進 frames 的那一幀的 t
         public bool finishing; // 機器人倒下了，等這一幀結束再存 (同一幀最後一發的命中也要記到)
     }
 
@@ -122,6 +123,7 @@ public class RoundRecorder : MonoBehaviour
         File.WriteAllText(Path.Combine(SessionStorage.Folder, $"config_{c.roundIndex}.json"), JsonUtility.ToJson(c, true));
 
         SessionStorage.MarkRoundSaved(c.assistMode);
+        if (c.isWarmup) SessionPlan.AddWarmupRound(c.frames, c.duration - c.pausedSeconds); // 熱身平均 FPS 用
         SessionPlan.MarkSaved(c.planIndex); // 存檔成功才前進到下一項
         Debug.Log($"第 {c.roundIndex} 回合已存檔 ({c.duration:F1} 秒，{c.mouseEvents} 筆滑鼠事件，{c.frames} 幀)");
         round = null;
@@ -156,7 +158,9 @@ public class RoundRecorder : MonoBehaviour
             if (paused)
             {
                 // 用真正開始暫停的時間 : 切出視窗時遊戲會停住，等切回來才跑到這裡
-                round.pauseStart = PauseMenu.PauseStartTime;
+                // v1.2.0 : 按 Esc 的那一幀照常記錄 (暫停從下一幀才生效)，所以暫停的開始不能早於最後一幀，
+                // 不然 pause 事件會排在已記錄的幀前面 ; 切出視窗發生在幀與幀之間，不受影響
+                round.pauseStart = Math.Max(PauseMenu.PauseStartTime, round.lastFrameTime);
                 WriteEvent("pause", null, -1f, round.pauseStart);
             }
             else
@@ -192,7 +196,8 @@ public class RoundRecorder : MonoBehaviour
     void WriteFrame(HitscanWeapon weapon)
     {
         CsvWriter w = round.frames;
-        w.Add(Now).Add(Time.unscaledDeltaTime);
+        round.lastFrameTime = Now;
+        w.Add(round.lastFrameTime).Add(Time.unscaledDeltaTime);
 
         // 視角
         Vector2 recoil = playerLook != null ? playerLook.RecoilOffset : Vector2.zero;

@@ -80,6 +80,23 @@ public class BotSpawner : MonoBehaviour
     {
         if (botPrefab == null) return;
 
+        // 熱身剛做完 : 平均 FPS 太低就先提示，按「繼續」才生成第一個正式回合 (只檢查一次)
+        if (SessionPlan.NeedsFpsCheck(settings))
+        {
+            SessionPlan.MarkFpsChecked();
+            float fps = SessionPlan.WarmupFps;
+            Debug.Log($"BotSpawner : 熱身平均 FPS = {fps:F1}");
+            if (fps >= 0f && fps < SessionPlan.FpsWarnThreshold)
+            {
+                FpsWarning warning = FpsWarning.FindInScene();
+                if (warning != null && warning.Show(fps, () => StartCoroutine(SpawnWhenUnpaused())))
+                {
+                    return;
+                }
+                Debug.LogWarning("BotSpawner : 場景裡沒有可用的 FpsWarning (或 PauseMenu)，不提示直接繼續");
+            }
+        }
+
         // 自動配置做完全部回合就不再生成 (RoundProgressHUD 會提示關閉遊戲)
         if (!SessionPlan.TryGetCurrent(settings, out SessionPlan.RoundCondition c)) return;
         CurrentCondition = c;
@@ -116,6 +133,14 @@ public class BotSpawner : MonoBehaviour
     IEnumerator RespawnAfterDelay()
     {
         yield return new WaitForSeconds(respawnDelay);
+        Spawn();
+    }
+
+    // 提示關掉後，等到「這一幀不是暫停」才生成 : 不然新回合的第一幀會被記成回合內的暫停
+    IEnumerator SpawnWhenUnpaused()
+    {
+        yield return null;
+        yield return new WaitUntil(() => !PauseMenu.IsPaused);
         Spawn();
     }
 

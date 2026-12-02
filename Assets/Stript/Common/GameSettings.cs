@@ -28,6 +28,11 @@ public class GameSettings
     public bool isTest = false; // 測試模式 : 不記錄資料
     public bool autoPlan = false; // 自動配置 (正式錄製) : 由 SessionPlan 安排每回合有無輔助與強度，鎖定地圖 / 武器 / FOV
 
+    // v1.2.0 : 滑鼠 (選填，沒填是空字串 / 0) 與畫質
+    public string mouseModel = "";
+    public int mouseDpi = 0;        // 100~50000，0 = 沒填
+    public bool lowQuality = false; // 低畫質 : 切到最低的畫質等級 (只影響畫面)
+
     // 系統資訊
     public int screenWidth;
     public int screenHeight;
