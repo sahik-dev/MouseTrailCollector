@@ -8,7 +8,7 @@
 
 本專案在 Unity 裡做了一個簡化的射擊靶場，讓貢獻者在「無輔助」與「模擬 AI 輔助」兩種情況下遊玩，記錄滑鼠的原始軌跡，作為分辨兩者的模型訓練資料。研究成果預計用於學術論文與開源的防護機制。
 
-## 目前進度（v1.2.0）
+## 目前進度（v1.2.1）
 
 | 項目 | 狀態 |
 |---|---|
@@ -199,7 +199,7 @@ Docs/
 ### 資料位置
 
 ```
-%USERPROFILE%/AppData/LocalLow/Sthkm3/MouseTrailCollector/
+%USERPROFILE%/AppData/LocalLow/Sahik/MouseTrailCollector/
 ├─ settings.json                 StartUI 最後一次存的設定
 └─ Sessions/<開始時間>/           每次執行的原始資料，打包過的資料夾裡會有 packed.txt
 ```
@@ -229,5 +229,5 @@ Docs/
 
 ## 相關連結
 
-- GitHub：<https://github.com/Sthkm3/MouseTrailCollector>
-- 個人網站：<https://sthkm3.org>
+- GitHub：<https://github.com/sahik-dev/MouseTrailCollector>
+- 個人網站：<https://sahik.dev>

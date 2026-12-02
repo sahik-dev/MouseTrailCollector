@@ -4,7 +4,7 @@
 
 ![StartUI 畫面](png/001.png)
 
-> 目前版本 **v1.2.0**（Windows），正在收集資料中。武器、地圖、各項設定與專案結構的詳細說明請看 **[完整說明（Full_README.md）](Full_README.md)**。
+> 目前版本 **v1.2.1**（Windows），正在收集資料中。武器、地圖、各項設定與專案結構的詳細說明請看 **[完整說明（Full_README.md）](Full_README.md)**。
 
 ## 給貢獻者
 
@@ -42,7 +42,7 @@
 - 修改記錄的欄位時，請同步更新 `Docs/Dataset.md` 與 `Record/DatasetReadme.cs`（打包進 zip 的那一份）。
 - 出包前先 commit 所有改動，`Editor/BuildIdWriter.cs` 會把 commit 短碼寫進 config 的 `buildId`（工作區不乾淨會加 `-dirty`）；tag 要打在實際出包的那個 commit。
 - 正式錄製的協定常數都在 `Common/SessionPlan.cs`。
-- 資料位置：`%USERPROFILE%/AppData/LocalLow/Sthkm3/MouseTrailCollector/`。
+- 資料位置：`%USERPROFILE%/AppData/LocalLow/Sahik/MouseTrailCollector/`。
 - 角色移動使用 MotionCore，其中幾個檔案為了 Apex 手感做了修改，改動處都標有 `[Mouse Trail Collector 修改]`（`IdleState.cs`、`PlayerController.Stance.cs`、`PlayerSlideState.cs`、`Controls.inputactions`），更新 MotionCore 時請補回。
 
 ## 第三方素材
@@ -51,4 +51,4 @@ MotionCore – Physics Character Controller、Low Poly Weapons VOL.1、Lite Rifl
 
 ## 連結
 
-GitHub：<https://github.com/Sthkm3/MouseTrailCollector> ・ 個人網站：<https://sthkm3.org>
+GitHub：<https://github.com/sahik-dev/MouseTrailCollector> ・ 個人網站：<https://sahik.dev>

@@ -61,7 +61,7 @@ public class FpsWarning : MonoBehaviour
         if (messageText != null)
         {
             messageText.text = $"目前平均 FPS 是 {fps:F0}，目標是 {SessionPlan.TargetFps}。\n" +
-                               "建議關掉其他程式，或回主選單勾選「低畫質」。\n" +
+                               "建議關掉其他程式，或回主選單勾選「低畫質模式」。\n" +
                                "也可以直接繼續。";
         }
         panel.SetActive(true);
